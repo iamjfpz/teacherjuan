@@ -1,3 +1,3 @@
-# Web
+# Website
 
-Archivos de la web, en `docs/`.
+Website files, in `docs/`.

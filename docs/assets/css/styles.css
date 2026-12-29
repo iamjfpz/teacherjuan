@@ -7,13 +7,13 @@ body {
   font: 1rem/1.5 system-ui, sans-serif;
 }
 
-.portada, main {
+.hero, main {
   max-width: 1120px;
   margin: auto;
   padding: 1rem;
 }
 
-.portada img {
+.hero img {
   display: block;
   width: 100%;
   height: auto;
@@ -22,14 +22,14 @@ body {
   border-radius: 1.5rem;
 }
 
-.portada div { padding: 1.25rem 0 0; }
+.hero div { padding: 1.25rem 0 0; }
 
 h1, h2, strong { font-family: Georgia, serif; line-height: 1.2; }
 h1 { margin: 0; font-size: clamp(2.25rem, 7vw, 3.5rem); }
 h2 { margin: 1rem 0; font-size: 1.6rem; }
-.portada p { margin: .25rem 0 0; font-size: 1.15rem; }
+.hero p { margin: .25rem 0 0; font-size: 1.15rem; }
 
-.juegos {
+.games {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
   gap: 1rem;
@@ -38,7 +38,7 @@ h2 { margin: 1rem 0; font-size: 1.6rem; }
   list-style: none;
 }
 
-.juegos a {
+.games a {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -49,13 +49,13 @@ h2 { margin: 1rem 0; font-size: 1.6rem; }
   color: inherit;
   text-decoration: none;
 }
-.juegos a:hover { border-color: #144d49; }
-.juegos a:focus-visible { outline: 3px solid #144d49; outline-offset: 3px; }
+.games a:hover { border-color: #144d49; }
+.games a:focus-visible { outline: 3px solid #144d49; outline-offset: 3px; }
 
-.nivel { margin-top: .75rem; color: #a83a22; font-size: .85rem; font-weight: 700; }
-.juegos strong { margin: .15rem 0 .3rem; font-size: 1.35rem; }
+.level { margin-top: .75rem; color: #a83a22; font-size: .85rem; font-weight: 700; }
+.games strong { margin: .15rem 0 .3rem; font-size: 1.35rem; }
 
-.dibujo {
+.picture {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -65,17 +65,17 @@ h2 { margin: 1rem 0; font-size: 1.6rem; }
   overflow: hidden;
 }
 
-/* Lamina de 4 x 4 dibujos: columna 3, fila 2. */
-.conejo::before {
+/* 4 x 4 picture sheet: column 3, row 2. */
+.rabbit::before {
   content: "";
   width: 140px;
   height: 140px;
   background: url("../../games/little-english-club-cards.webp") -280px -140px / 560px;
 }
-.laboratorio { background: url("../../portada/english-lab.webp") center / cover; }
+.lab { background: url("../../home/english-lab.webp") center / cover; }
 
-.letras { background: #d5ede3; }
-.letras b {
+.letters { background: #d5ede3; }
+.letters b {
   display: grid;
   place-items: center;
   width: 54px;
@@ -84,16 +84,16 @@ h2 { margin: 1rem 0; font-size: 1.6rem; }
   background: #fff;
   font: 700 2rem Georgia, serif;
 }
-.letras b:nth-child(2) { background: #ffdfa8; }
-.letras b:nth-child(3) { background: #dedafa; }
+.letters b:nth-child(2) { background: #ffdfa8; }
+.letters b:nth-child(3) { background: #dedafa; }
 
-.ruleta::before {
+.wheel::before {
   content: "";
   width: 116px;
   height: 116px;
   border-radius: 50%;
 }
-.morada { background: #eeecfb; }
-.morada::before { background: radial-gradient(#ffdb78 17%, transparent 18%), repeating-conic-gradient(#5546b8 0 30deg, #c4501c 30deg 60deg, #087b6c 60deg 90deg); }
-.verde { background: #e0f0ec; }
-.verde::before { background: radial-gradient(#ffdb78 17%, transparent 18%), repeating-conic-gradient(#21786a 0 30deg, #2a9d8b 30deg 60deg); }
+.purple { background: #eeecfb; }
+.purple::before { background: radial-gradient(#ffdb78 17%, transparent 18%), repeating-conic-gradient(#5546b8 0 30deg, #c4501c 30deg 60deg, #087b6c 60deg 90deg); }
+.green { background: #e0f0ec; }
+.green::before { background: radial-gradient(#ffdb78 17%, transparent 18%), repeating-conic-gradient(#21786a 0 30deg, #2a9d8b 30deg 60deg); }

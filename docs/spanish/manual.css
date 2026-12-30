@@ -1,0 +1,10 @@
+.book { text-align: center; padding: 8px; }
+.book h1 { font-size: 1.45rem; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; margin: 10px auto; }
+.pager button, .pager input { font: inherit; min-width: 44px; min-height: 44px; border: 1px solid var(--pine); border-radius: 12px; }
+.pager input { width: 4rem; text-align: center; }
+.pager button { cursor: pointer; color: white; background: var(--pine); padding: 0 10px; }
+.pager button:disabled { background: var(--sage); color: var(--ink); cursor: default; }
+.paper { overflow: auto; max-height: max(55svh, 100svh - 190px); }
+.paper img { display: block; margin: auto; width: min(100%, max(300px, (100svh - 190px) * .706)); }
+.paper.large img { width: 1061px; }

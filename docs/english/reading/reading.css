@@ -1,0 +1,35 @@
+.jump, .controls { display: flex; justify-content: center; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.jump a, .controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--pine);
+  color: white;
+  padding: .5rem;
+  border: none;
+  border-radius: 12px;
+  text-decoration: none;
+  font: 650 .94rem system-ui;
+  cursor: pointer;
+}
+.controls button:disabled { background: var(--sage); color: var(--ink); cursor: default; }
+.controls output { min-width: 60px; font-variant-numeric: tabular-nums; }
+.stories { display: grid; gap: 20px 12px; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); margin-bottom: 2rem; }
+.stories a { text-align: center; color: var(--pine); text-decoration: none; font-size: 1.12rem; }
+.stories img { display: block; width: 100%; height: auto; margin-bottom: .6rem; border-radius: 8px; box-shadow: var(--shadow); }
+.stories a:hover img { outline: 3px solid var(--pine); }
+.reader { text-align: center; max-width: 1500px; padding: 8px; }
+.reader h1 { font-size: clamp(1.25rem,3vw,1.8rem); margin-bottom: .6rem; }
+#page { display: block; width: min(100%,max(820px, (100svh - 200px) * 1.414)); height: auto; margin: 0 auto 1rem; box-shadow: var(--shadow); }
+@media (max-width: 480px) { .stories { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+.portrait #page { width: min(100%, max(320px, (100svh - 260px) * .707)); }
+.zoom { font: inherit; color: var(--pine); background: var(--sage); border: 0; border-radius: 12px; padding: 8px 18px; margin-bottom: 12px; cursor: pointer; }
+.zoom[aria-pressed="true"] { background: var(--pine); color: white; }
+.page-frame { overflow: auto; }
+.zoom[aria-pressed="true"] + .page-frame { max-height: 72svh; margin-bottom: 12px; }
+.zoom[aria-pressed="true"] + .page-frame #page { width: clamp(640px, 100%, 980px); }
+.worksheet-description { max-width: 62ch; margin: .5rem auto .75rem; text-wrap: pretty; }
+.worksheet-download { background: var(--pine); color: white; margin-bottom: 1rem; }
+.worksheet-download:hover { background: var(--clay); }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repaso general de Infantil · Reading</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script defer src="../../assets/js/navigation.js"></script>
+  <link rel="stylesheet" href="../reading/reading.css">
+</head>
+<body>
+  <div class="site-path" role="navigation" aria-label="Navegación">
+  <a data-back href="../">← Volver</a>
+  <a href="../../" aria-label="Volver a la página inicial">⌂ Inicio</a>
+</div>
+  <main class="reader portrait" data-count="30">
+    <h1 lang="es">Repaso general de Infantil</h1>
+    <p class="worksheet-description">Fichas para repasar el vocabulario de inglés que trabajamos a lo largo de toda la etapa de Infantil.</p>
+    <a class="more worksheet-download" href="infant-vocabulary-review.pdf" download>↓ Descargar PDF</a>
+    <div class="controls">
+      <button id="prev" disabled>← Anterior</button>
+      <output aria-live="polite">1 / 30</output>
+      <button id="next">Siguiente →</button>
+    </div>
+    <button class="zoom" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">Ampliar página</button>
+    <div class="page-frame"><img id="page" src="1.webp" alt="Primera página de Repaso general de Infantil"></div>
+    <a class="more" href="../">Ver cursos de inglés</a>
+  </main>
+  <script src="../reading/reader.js"></script>
+</body>
+</html>

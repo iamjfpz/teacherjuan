@@ -363,29 +363,6 @@ const labels=[
 labels.at(-2)[3]='Inglés';
 const intro=$('p.sr-only').textContent;
 const title=document.title;
-function signs(){
- const svg=$('.signs');
- svg.innerHTML='<defs><linearGradient id="wood" x2="1" y2=".3"><stop stop-color="#f4cb85"/><stop offset=".48" stop-color="#ffe2a9"/><stop offset="1" stop-color="#f3c88a"/></linearGradient></defs>';
- function panel(x,y,w,h,angle,size,lines){
-  const words=lines.split('|');
-  const text=words.map((word,i)=>`<text x="${w/2}" y="${h/2+size*(.32+(i-(words.length-1)/2)*1.03)}" font-size="${size}" style="font-size:${size}px" textLength="${Math.min(w-6,word.length*size*.53)}" lengthAdjust="spacingAndGlyphs">${word}</text>`).join('');
-  svg.insertAdjacentHTML('beforeend',`<g transform="translate(${x} ${y}) rotate(${angle} ${w/2} ${h/2})"><rect width="${w}" height="${h}" rx="2" fill="url(#wood)" stroke="#ae713d" stroke-width=".7"/>${text}</g>`);
- }
- if(english){
-  panel(42,353,106,47,-3,20,'Reading|books');
-  panel(219,246,83,25,0,14,'Coursebooks');
-  panel(68,218,87,38,-2,14,'Kids’|worksheets');
-  panel(190,343,68,37,-3,16,'Verb|wheel');
-  panel(664,256,95,25,0,22,'Games');
-  panel(688,52,94,23,-3,12,'GAMES ROOM');
-  panel(699,344,75,38,1,16,'Audio &|video');
-  panel(579,377,94,39,1,17,'Summer|activities');
- }else{
-  panel(39,10,205,32,0,24,'Bienvenidos a');
-  panel(22,101,276,82,0,16,'Descubre un mundo de idiomas,|cuentos, juegos y aventuras.|Un lugar para que niños y adultos|aprendan, exploren y disfruten.');
-  panel(569,176,62,31,0,13,'Prueba|de nivel');
- }
-}
 function setLocale(code){
  english=code==='en';
  document.documentElement.lang=code;
@@ -410,7 +387,8 @@ function setLocale(code){
  });
  drawMenu(data);
  drawStory();
- signs();
+ drawExtras();
+
 }
 $('.mobile-menu').prepend($('.flags').cloneNode(true));
 let locale='es';
@@ -448,3 +426,20 @@ $('#cheeky').onclick=e=>{
  if(e.target===e.currentTarget && !e.target.matches(':hover'))e.target.close();
 };
 if(location.hash==='#cheeky')$('#cheeky').showModal();
+
+function drawExtras(){
+ const dialog=$('#extras');
+ const name=english?'Other resources':'Otros recursos';
+ $('#extras-title').textContent=name;
+ dialog.querySelector('.close').ariaLabel=english?'Close':'Cerrar';
+ dialog.querySelector('p').textContent=english?'New resources will appear here soon.':'Próximamente encontrarás nuevos recursos aquí.';
+ for(const mobile of [false,true]){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className=mobile?'mobile-link':'story-box extra-box';
+  button.textContent=name;
+  button.setAttribute('aria-haspopup','dialog');
+  button.onclick=()=>dialog.showModal();
+  $(mobile?'#mobile-links':'#idiomas').append(button);
+ }
+}

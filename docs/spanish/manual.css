@@ -18,3 +18,7 @@
 #fields [aria-invalid=false] { outline:2px solid #21834f; background-color:#31ad6033; }
 #fields [aria-invalid=true] { outline:2px dashed #b02d20; background-color:#e05c3533; }
 #fields input:focus-visible { box-shadow:0 0 0 3px #ecaa46; z-index:1; }
+#fields button { position:absolute; min-height:0; padding:0; border:0; color:white; background:#106b73; font:bold 1.48cqw/1 Arial,sans-serif; cursor:pointer; }
+#fields button:hover, #fields button:focus-visible { background:#084850; }
+#fields .mark { position:absolute; display:grid; place-content:center; pointer-events:none; font:bold 2cqw/1 system-ui; color:#087641; }
+#fields .wrong { color:#b32016; }

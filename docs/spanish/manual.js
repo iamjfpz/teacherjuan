@@ -10,6 +10,14 @@ const fields = document.querySelector('#fields');
 const practice = document.querySelector('.practice');
 const message = practice.querySelector('[role=status]');
 const responses = new Map();
+const results = new Map();
+
+function place(element, [left, top, width, height]) {
+  Object.assign(element.style, {
+    left: left + '%', top: top + '%', width: width + '%', height: height + '%'
+  });
+  fields.append(element);
+}
 const clean = value => value.normalize('NFC').trim().replace(/\s+/g,' ')
   .replace(/[.!?;]+$/g,'').toLowerCase().replace(/\s*\+\s*/g,'+');
 
@@ -31,36 +39,63 @@ function renderFields(page) {
       input.spellcheck = false;
       input.setAttribute('aria-label', 'Respuesta ' + (index + 1) +
         (radio ? ', opción ' + (i + 1) : ''));
-      Object.assign(input.style, {
-        left: left + '%', top: top + '%', width: width + '%', height: height + '%'
-      });
+      place(input, [left, top, width, height]);
       input.value = radio ? value : values[index] || '';
       if (radio) input.checked = values[index] === value;
       input.oninput = () => {
         values[index] = input.value;
-        groups[index].forEach(el => el.removeAttribute('aria-invalid'));
+        results.delete(page + ':' + index);
+        showResult(index);
         message.textContent = '';
       };
-      fields.append(input);
       return input;
     });
   });
-  document.querySelector('#check').onclick = () => {
+  const marks = (marksByPage[page] || []).map(rect => {
+    const mark = document.createElement('span');
+    mark.className = 'mark';
+    mark.setAttribute('aria-hidden', 'true');
+    place(mark, rect);
+    return mark;
+  });
+  function showResult(index) {
+    const ok = results.get(page + ':' + index);
+    marks[index].textContent = ok === undefined ? '' : ok ? '✓' : '✗';
+    marks[index].classList.toggle('wrong', ok === false);
+    for (const input of groups[index]) {
+      input.removeAttribute('aria-invalid');
+      if (ok !== undefined && (input.type === 'text' || input.checked)) {
+        input.setAttribute('aria-invalid', String(!ok));
+      }
+    }
+  }
+  groups.forEach((_, index) => showResult(index));
+  function check(refs) {
     let correct = 0, pending = 0;
-    items.forEach(([, key], index) => {
-      const value = values[index] || '';
+    refs.forEach(([p, index]) => {
+      const key = exercises[p][index][1];
+      const value = responses.get(p)?.[index] || '';
       if (!value.trim()) { pending++; return; }
       const ok = typeof key === 'string' ? key === value :
         key.some(answer => clean(answer) === clean(value));
       if (ok) correct++;
-      for (const input of groups[index]) {
-        if (input.type === 'text' || input.checked) input.setAttribute('aria-invalid', String(!ok));
-      }
+      results.set(p + ':' + index, ok);
+      if (p === page) showResult(index);
     });
-    message.textContent = correct + ' correctas · ' + (items.length - correct - pending) +
+    message.textContent = correct + (correct === 1 ? ' correcta · ' : ' correctas · ') + (refs.length - correct - pending) +
       ' por revisar · ' + pending + ' en blanco';
-  };
+  }
+  for (const [i, [rect, refs]] of (checksByPage[page] || []).entries()) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Check';
+    button.setAttribute('aria-label', 'Check · Corregir ejercicio ' + (i + 1));
+    button.onclick = () => check(refs);
+    place(button, rect);
+  }
+  document.querySelector('#check').onclick = () => check(items.map((_, i) => [page, i]));
   document.querySelector('#clear').onclick = () => {
+    items.forEach((_, i) => results.delete(page + ':' + i));
     responses.delete(page);
     renderFields(page);
   };

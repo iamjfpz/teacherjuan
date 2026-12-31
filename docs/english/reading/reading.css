@@ -33,3 +33,29 @@
 .worksheet-description { max-width: 62ch; margin: .5rem auto .75rem; text-wrap: pretty; }
 .worksheet-download { background: var(--pine); color: white; margin-bottom: 1rem; }
 .worksheet-download:hover { background: var(--clay); }
+
+.digital { --space: max(360px, 100dvh - 230px); }
+.digital:fullscreen { --space: calc(100dvh - 130px); background:#f7efdf; overflow:auto; max-width:none; }
+.digital:fullscreen .more { display:none; }
+.digital .controls { gap:8px; }
+.digital .controls button { padding:0 14px; font-size:.88rem; }
+.digital .controls input { accent-color:var(--pine); width:clamp(90px,18vw,220px); }
+.book-stage { overflow:auto; max-height:var(--space); margin:0 auto 12px; }
+.spread { display:flex; position:relative; margin:auto; overflow:hidden; background:#fffaf0; border-radius:4px; }
+.spread img { width:100%; height:auto; flex:none; display:block; }
+.spread.pair { width:min(100%,var(--space) * 2); }
+.spread.pair img { width:50%; }
+.spread.square { width:min(100%,var(--space)); }
+.spread.wide { width:min(100%,var(--space) * 1.41); }
+.spread.half { width:min(100%,var(--space) * .704); }
+.spread.half img { width:200%; }
+.right-half { transform:translateX(-50%); }
+.pair::after { content:''; position:absolute; inset:0 48%; background:linear-gradient(90deg,transparent,#45291523,transparent); pointer-events:none; }
+.magnified .spread { width:max(150%,1100px); }
+.magnified :is(.square,.half) { width:max(150%,780px); }
+@media(max-width:600px){
+ .digital .controls {gap:5px}
+ .digital .controls input {width:23vw}
+ .digital .controls button {padding:0 8px; font-size:.8rem}
+ .digital {--space:max(380px,100dvh - 245px)}
+}

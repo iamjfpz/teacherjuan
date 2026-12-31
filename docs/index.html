@@ -1,35 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6b7d63">
   <title>Juan´s tea chair · Juegos para aprender idiomas</title>
-  <meta name="description" content="Juegos gratis para aprender inglés y español en Infantil y Primaria. Sin registro.">
-  <link rel="stylesheet" href="assets/css/theme.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <meta name="description" content="Un rincón para aprender inglés y español: lecturas, manuales, fichas, juegos y más para niños y adultos.">
+  <link rel="stylesheet" href="assets/css/illustrated-home.css">
+  <script defer src="assets/js/home.js?v=storytime"></script>
 </head>
 <body>
-  <div class="site-path" role="navigation" aria-label="Navegación">
-  <a data-back href="#inicio">← Volver</a>
-  <a href="./" aria-label="Volver a la página inicial">⌂ Inicio</a>
-</div>
-  <header class="hero">
+  <main id="inicio">
+    <div class="sr-only" lang="en">
       <h1>Juan´s tea chair</h1>
-    <p>En este rincón comparto juegos y actividades para que practiques inglés y español a tu ritmo, en casa o en clase.</p>
-    <div class="scene">
-      <img src="home/sleep.webp" width="1344" height="756" alt="El profesor escribe en la pizarra mientras Cheeky duerme sobre un libro." fetchpriority="high">
-      <img class="awake" src="home/awake.webp" width="1600" height="900" alt="" aria-hidden="true">
-      <button id="wake" hidden>¡Toca y despierta a Cheeky!</button>
     </div>
-    <a id="skip" href="#idiomas" hidden>Ir directamente a los idiomas</a>
-    <nav aria-label="¿Qué quieres aprender?">
-      <a href="english/"><img src="home/english.webp" width="1600" height="533" alt=""><span>English Lab</span></a>
-      <a href="spanish/"><img src="home/spanish.webp" width="1600" height="533" alt=""><span>Spanish LAB</span></a>
-    </nav>
-    <a id="reset" href="#inicio" hidden>Volver a dormir a Cheeky</a>
-  </header>
-
-
-  <script src="assets/js/home.js"></script>
+    <p class="sr-only" lang="en">Discover a world of languages, stories, games and adventures. A place where children and adults can learn, explore and enjoy.</p>
+    <div class="scene-scroll" aria-label="Ilustración interactiva de la biblioteca">
+      <section class="scene" aria-label="Explora las cajas de recursos en la ilustración">
+        <img class="scene-art" src="home/storytime.webp" width="1672" height="941" fetchpriority="high" alt="Una biblioteca acogedora con el profesor sentado en un sillón verde, leyendo un cuento a varios niños atentos, junto a personajes de cuentos y cajas de recursos de aprendizaje.">
+        <nav id="idiomas" class="hotspots" aria-label="Secciones de la biblioteca"></nav>
+      </section>
+    </div>
+    <section class="mobile-menu" aria-labelledby="mobile-title">
+      <h2 id="mobile-title">Explora la biblioteca</h2>
+      <p>Desliza la ilustración para explorarla o selecciona una caja aquí.</p>
+      <nav class="mobile-links" id="mobile-links" aria-label="Todas las secciones"></nav>
+    </section>
+    <noscript><nav class="fallback-menu" aria-label="Idiomas"><a href="english/">English LAB</a><a href="spanish/">Spanish LAB</a></nav></noscript>
+  </main>
+  <footer><span>Recursos educativos · Inglés y español</span><nav class="footer-languages" aria-label="Acceso directo por idioma"><a href="english/" lang="en">English LAB</a><a href="spanish/">Spanish LAB</a></nav></footer>
+  <dialog id="chooser" aria-labelledby="modal-title">
+    <div class="dialog-head"><div><h2 id="modal-title"></h2><p id="modal-desc"></p></div><button type="button" class="close" id="close" aria-label="Cerrar">×</button></div>
+    <div class="dialog-body">
+      <p>¿En qué idioma quieres explorar los recursos?</p>
+      <div class="languages"><button type="button" class="language" data-lang="en" aria-pressed="false" lang="en">English</button><button type="button" class="language" data-lang="es" aria-pressed="false">Español</button></div>
+      <div id="path" class="path" hidden><h3 id="path-title"></h3><p class="path-note" id="path-note" hidden></p><ul id="path-list"></ul></div>
+    </div>
+  </dialog>
 </body>
 </html>

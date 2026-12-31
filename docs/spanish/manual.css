@@ -6,5 +6,15 @@
 .pager button { cursor: pointer; color: white; background: var(--pine); padding: 0 10px; }
 .pager button:disabled { background: var(--sage); color: var(--ink); cursor: default; }
 .paper { overflow: auto; max-height: max(55svh, 100svh - 190px); }
-.paper img { display: block; margin: auto; width: min(100%, max(300px, (100svh - 190px) * .706)); }
-.paper.large img { width: 1061px; }
+.sheet { position: relative; margin: auto; width: min(100%, 790px); container-type: inline-size; }
+.sheet img { display: block; width: 100%; }
+.paper.large .sheet { width: 1061px; }
+.practice:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; margin-bottom:8px; }
+.practice button { border:1px solid var(--pine); border-radius:12px; background:white; color:var(--pine); padding:0 12px; cursor:pointer; }
+#check { color:white; background:var(--pine); }
+#fields input { position:absolute; margin:0; min-height:0; min-width:0; padding:0; border:1px solid #337884; border-radius:3px; background:#e9f9ff; font:1.75cqw system-ui; text-align:center; color:#123; }
+#fields [type=radio] { appearance:none; cursor:pointer; background:#388db310; }
+#fields [type=radio]:checked { background:#2088ca38; outline:2px solid #166995; }
+#fields [aria-invalid=false] { outline:2px solid #21834f; background-color:#31ad6033; }
+#fields [aria-invalid=true] { outline:2px dashed #b02d20; background-color:#e05c3533; }
+#fields input:focus-visible { box-shadow:0 0 0 3px #ecaa46; z-index:1; }

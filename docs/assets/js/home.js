@@ -298,8 +298,6 @@ for(const item of data){
   button.setAttribute('aria-label',`${item.title}: ${item.desc}`);button.title=item.title;
   const label=document.createElement('span');label.className='sr-only';label.textContent=item.title;button.append(label);
   button.addEventListener('click',()=>openCategory(item,button));document.getElementById('idiomas').append(button);
-  const mobile=document.createElement('button');mobile.type='button';mobile.className='mobile-link';mobile.textContent=item.title;
-  mobile.addEventListener('click',()=>openCategory(item,mobile));document.getElementById('mobile-links').append(mobile);
 }
 }
 for(const lang of langs)lang.addEventListener('click',()=>{
@@ -353,11 +351,10 @@ function translate(s){
 }
 const $=s=>document.querySelector(s);
 const labels=[
- ['#mobile-title','Explore the library'],['.mobile-menu p','Swipe to explore the illustration or choose a box below.'],
  ['footer span','Learning resources · English and Spanish'],['.dialog-body p','Which language would you like to study?'],
  ['.scene-scroll','Interactive library illustration','aria-label'],['.scene','Explore the resource boxes','aria-label'],
  ['.scene-art','A teacher reading to children in a cosy library with storybook characters and boxes of learning resources.','alt'],
- ['#idiomas','Library sections','aria-label'],['#mobile-links','All sections','aria-label'],['.footer-languages','Quick links by language','aria-label'],['#close','Close','aria-label'],
+ ['#idiomas','Library sections','aria-label'],['.footer-languages','Quick links by language','aria-label'],['#close','Close','aria-label'],
  ['.language[data-lang=en]','English'],['.language[data-lang=es]','Spanish']
 ].map(([s,en,attr])=>[$(s),en,attr,attr?$(s).getAttribute(attr):$(s).textContent]);
 labels.at(-2)[3]='Inglés';
@@ -375,7 +372,7 @@ function setLocale(code){
  }
  langs.forEach(b=>b.lang=code);
  document.querySelectorAll('.flags button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===code)));
- $('#idiomas').replaceChildren();$('#mobile-links').replaceChildren();
+ $('#idiomas').replaceChildren();
  const data=JSON.parse(JSON.stringify(original));
  data.forEach((item,i)=>{
   if(english)[item.title,item.desc]=categories[i];else item.title=translate(item.title);
@@ -390,7 +387,31 @@ function setLocale(code){
  drawExtras();
 
 }
-$('.mobile-menu').prepend($('.flags').cloneNode(true));
+const resources = [
+  {
+    "subject": "vocabulary",
+    "bytes": [
+      2359272,
+      5535632,
+      2536200,
+      4416780,
+      19335848,
+      6536455
+    ]
+  },
+  {
+    "subject": "grammar",
+    "bytes": [
+      1891654,
+      3768341,
+      2497421,
+      4953009,
+      1904133,
+      6901800
+    ]
+  }
+];
+let year = 1;
 let locale='es';
 try{if(localStorage.getItem('homeLanguage')==='en')locale='en'}catch{}
 setLocale(locale);
@@ -411,14 +432,14 @@ function drawStory(){
   a.querySelector('span').textContent=questions[i];
   a.title=english?'Watch on YouTube in a new tab':'Ver en YouTube en otra pestaña';
  });
- for(const mobile of [false,true]){
+ {
   const b=document.createElement('button');
   b.type='button';
-  b.className=mobile?'mobile-link':'story-box';
+  b.className='story-box';
   b.textContent=name;
   b.setAttribute('aria-haspopup','dialog');
   b.onclick=()=>story.showModal();
-  $(mobile?'#mobile-links':'#idiomas').append(b);
+  $('#idiomas').append(b);
  }
 }
 $('#cheeky .close').onclick=()=>$('#cheeky').close();
@@ -432,14 +453,54 @@ function drawExtras(){
  const name=english?'Other resources':'Otros recursos';
  $('#extras-title').textContent=name;
  dialog.querySelector('.close').ariaLabel=english?'Close':'Cerrar';
- dialog.querySelector('p').textContent=english?'New resources will appear here soon.':'Próximamente encontrarás nuevos recursos aquí.';
- for(const mobile of [false,true]){
+ drawWorksheets();
+ {
   const button=document.createElement('button');
   button.type='button';
-  button.className=mobile?'mobile-link':'story-box extra-box';
+  button.className='story-box extra-box';
   button.textContent=name;
   button.setAttribute('aria-haspopup','dialog');
   button.onclick=()=>dialog.showModal();
-  $(mobile?'#mobile-links':'#idiomas').append(button);
+  $('#idiomas').append(button);
  }
 }
+
+function drawWorksheets(){
+ $('#extras .dialog-body p').textContent=english
+  ? 'Extra vocabulary and grammar practice worksheets for the Kids Can primary school materials.'
+  : 'Fichas de refuerzo de vocabulario y gramática de los materiales Kids Can para Primaria.';
+ $('#courses legend').textContent=english?'Choose your school year':'Elige tu curso de Primaria';
+ const courses=$('#courses div');
+ courses.replaceChildren();
+ for(let n=1;n<=6;n++){
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=english?'Year '+n:n+'.º';
+  button.setAttribute('aria-pressed',String(n===year));
+  button.onclick=()=>{
+   year=n;
+   for(const option of courses.children)option.setAttribute('aria-pressed',String(option===button));
+   showDownloads();
+  };
+  courses.append(button);
+ }
+ showDownloads();
+}
+function showDownloads(){
+ const level=english?'Year '+year:year+'.º de Primaria';
+ $('#worksheets').replaceChildren(...resources.map(({subject,bytes})=>{
+  const link=document.createElement('a');
+  link.download='kids-can-'+year+'-'+subject+'.pdf';
+  link.href='english/kids-can/'+link.download;
+  const title=document.createElement('strong');
+  title.textContent=subject==='grammar'?'Grammar Kids Can':english?'Kids Can Vocabulary':'Vocabulario Kid’s Can';
+  const info=document.createElement('small');
+  const size=(bytes[year-1]/1000000).toLocaleString(english?'en':'es',{maximumFractionDigits:1});
+  info.textContent=level+' · PDF · '+size+' MB';
+  const action=document.createElement('span');
+  action.textContent=english?'↓ Download':'↓ Descargar';
+  link.append(title,info,action);
+  return link;
+ }));
+}
+if(location.hash==='#otros-recursos')$('#extras').showModal();

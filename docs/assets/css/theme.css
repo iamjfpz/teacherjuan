@@ -1,18 +1,18 @@
 :root {
   --paper: #fffcf5;
-  --ink: #203f39;
-  --pine: #20594f;
+  --ink: #292f17;
+  --pine: #354829;
   --clay: #994325;
-  --sage: #e2efe5;
-  --peach: #fbe5d6;
+  --sage: #e7ecd8;
+  --peach: #f7dfc2;
   --cream: #fcf0cf;
   --edge: #e3dccd;
   --shadow: 0 5px 18px #5035170c;
 }
 body {
   min-height: 100svh;
-  background: linear-gradient(160deg, #f3f8ef, transparent 38rem),
-              linear-gradient(330deg, #fff2e4, var(--paper) 65%);
+  background: linear-gradient(160deg, #f9e1c2, transparent 38rem),
+              linear-gradient(330deg, #f8e9d4, var(--paper) 65%);
   color: var(--ink);
   accent-color: var(--pine);
 }
@@ -20,7 +20,7 @@ h1, h2, .brand { font-family: Georgia, serif; }
 h1 { letter-spacing: -.025em; text-wrap: balance; }
 button, select, summary { min-height: 44px; }
 :focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
-:where(button, select, input) { font-family: system-ui, sans-serif; }
+:where(button, select, input) { font-family: Georgia, "Times New Roman", serif; }
 article, .game, body > section, main > section:not([id]) {
   box-shadow: var(--shadow);
   border: 1px solid var(--edge);
@@ -63,10 +63,18 @@ footer { color: #53665d; }
   border-radius: 24px;
   background: var(--sage);
   color: var(--pine);
-  font: 650 16px system-ui;
+  font: 650 16px Georgia, "Times New Roman", serif;
   text-decoration: none;
 }
 .site-path a:last-child { background: var(--peach); color: var(--clay); }
 .site-path a:hover, .more:hover { box-shadow: inset 0 0 0 2px currentColor; }
 .site-path a[aria-disabled=true] { opacity: .6; }
 html { scroll-padding-top: 68px; }
+
+/* Storybook typography shared by menus, game prompts and feedback. */
+html body, button, input, select, textarea, dialog, summary {
+  font-family: Georgia, "Times New Roman", serif;
+}
+h1, h2, h3, legend, summary { text-wrap: balance; }
+p, [role="status"], [aria-live] { text-wrap: pretty; }
+.site-path a, .more { font-weight: bold; }

@@ -10,7 +10,7 @@
   border: none;
   border-radius: 12px;
   text-decoration: none;
-  font: 650 .94rem system-ui;
+  font: 650 .94rem Georgia, "Times New Roman", serif;
   cursor: pointer;
 }
 .controls button:disabled { background: var(--sage); color: var(--ink); cursor: default; }

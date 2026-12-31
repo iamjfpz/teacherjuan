@@ -12,13 +12,13 @@
 .practice:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; margin-bottom:8px; }
 .practice button { border:1px solid var(--pine); border-radius:12px; background:white; color:var(--pine); padding:0 12px; cursor:pointer; }
 #check { color:white; background:var(--pine); }
-#fields input { position:absolute; margin:0; min-height:0; min-width:0; padding:0; border:1px solid #337884; border-radius:3px; background:#e9f9ff; font:1.75cqw system-ui; text-align:center; color:#123; }
+#fields input { position:absolute; margin:0; min-height:0; min-width:0; padding:0; border:1px solid #337884; border-radius:3px; background:#e9f9ff; font:1.75cqw Georgia, "Times New Roman", serif; text-align:center; color:#123; }
 #fields [type=radio] { appearance:none; cursor:pointer; background:#388db310; }
 #fields [type=radio]:checked { background:#2088ca38; outline:2px solid #166995; }
 #fields [aria-invalid=false] { outline:2px solid #21834f; background-color:#31ad6033; }
 #fields [aria-invalid=true] { outline:2px dashed #b02d20; background-color:#e05c3533; }
 #fields input:focus-visible { box-shadow:0 0 0 3px #ecaa46; z-index:1; }
-#fields button { position:absolute; min-height:0; padding:0; border:0; color:white; background:#106b73; font:bold 1.48cqw/1 Arial,sans-serif; cursor:pointer; }
+#fields button { position:absolute; min-height:0; padding:0; border:0; color:white; background:#106b73; font:bold 1.48cqw/1 Georgia, "Times New Roman", serif; cursor:pointer; }
 #fields button:hover, #fields button:focus-visible { background:#084850; }
-#fields .mark { position:absolute; display:grid; place-content:center; pointer-events:none; font:bold 2cqw/1 system-ui; color:#087641; }
+#fields .mark { position:absolute; display:grid; place-content:center; pointer-events:none; font:bold 2cqw/1 Georgia, "Times New Roman", serif; color:#087641; }
 #fields .wrong { color:#b32016; }

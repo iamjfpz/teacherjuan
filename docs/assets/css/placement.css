@@ -1,4 +1,4 @@
-#placement {box-sizing:border-box;width:min(92%,44rem);margin:2rem auto 5rem;font:1rem/1.55 system-ui;color:var(--ink)}
+#placement {box-sizing:border-box;width:min(92%,44rem);margin:2rem auto 5rem;font:1rem/1.55 Georgia, "Times New Roman", serif;color:var(--ink)}
 #placement h1 {font-size:clamp(2rem,6vw,3rem);margin:.25rem 0 1.3rem}
 .eyebrow,.count {font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;font-weight:750;color:var(--clay)}
 #stage {background:white;border:1px solid var(--edge);border-radius:1.4rem;padding:clamp(1rem,4vw,2rem);box-shadow:var(--shadow);overflow-wrap:anywhere}
@@ -9,7 +9,7 @@
 #stage label,#stage .edit {display:flex;align-items:center;gap:.8rem;margin:.55rem 0;padding:.85rem;border:1px solid var(--edge);border-radius:.7rem;cursor:pointer}
 #stage label:has(:checked),#stage label:hover,#stage .edit:hover,.bands span {background:var(--sage);border-color:var(--pine)}
 #stage input {width:1.1rem;height:1.1rem;flex:none}
-#stage button,#stage summary {border:0;font:600 1rem system-ui;cursor:pointer;border-radius:.65rem;padding:.8rem 1rem;min-height:44px;background:var(--pine);color:white}
+#stage button,#stage summary {border:0;font:600 1rem Georgia, "Times New Roman", serif;cursor:pointer;border-radius:.65rem;padding:.8rem 1rem;min-height:44px;background:var(--pine);color:white}
 #stage .actions,.bands {display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
 #stage .back,#stage .edit,#stage summary {background:var(--paper);color:var(--pine)}
 #stage .edit {display:block;text-align:left;width:100%;font-weight:400}

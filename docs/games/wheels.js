@@ -172,6 +172,69 @@ function sentence(s,t,v,word){
  return subjects[s]+' '+word+' '+tail+'.';
 }
 const $=id=>document.getElementById(id);
+const audioPlayer=setupSpeech();
+function setupSpeech(){
+ const synth=window.speechSynthesis;
+ const button=$('voice');
+ const locale=tr('es-ES','en-GB','fr-FR','pt-PT');
+ const key='wheel.voice.'+locale;
+ const picker=document.createElement('select');
+ const note=document.createElement('div');
+ note.setAttribute('role','status');
+ picker.ariaLabel=tr('Voz','Voice','Voix','Voz');
+ picker.style.cssText='max-width:95%;margin:6px;font-size:16px';
+ picker.hidden=true;
+ button.after(picker,note);
+ const unavailable=tr('No se puede reproducir la frase. Prueba otra voz o navegador.','Cannot play the sentence. Try another voice or browser.','Lecture impossible. Essaie une autre voix ou un autre navigateur.','Não foi possível ler a frase. Experimenta outra voz ou outro navegador.');
+ let preference='',voices=[],current=null,text='';
+ try{preference=localStorage.getItem(key)||''}catch{}
+ const language=v=>v.lang.replaceAll('_','-').toLowerCase();
+ function quality(v){
+  const native=language(v)===locale.toLowerCase();
+  const natural=/natural|neural|premium|enhanced|multilingual|wavenet/i.test(v.name);
+  return (native?100:0)+(natural?50:0)+(v.localService?0:15)+(v.default?1:0);
+ }
+ function refresh(){
+  voices=(synth?.getVoices()||[]).filter(v=>language(v).split('-')[0]===locale.slice(0,2))
+   .sort((a,b)=>quality(b)-quality(a));
+  picker.replaceChildren(...voices.map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));
+  if(voices.some(v=>v.voiceURI===preference))picker.value=preference;
+  picker.hidden=button.hidden||!voices.length;
+ }
+ function stop(){
+  current=null;
+  synth?.cancel();
+  note.textContent='';
+ }
+ function play(){
+  stop();
+  refresh();
+  if(!synth||!window.SpeechSynthesisUtterance){
+   note.textContent=unavailable;
+   return;
+  }
+  const voice=voices[picker.selectedIndex];
+  const line=new SpeechSynthesisUtterance(text);
+  if(voice)line.voice=voice;
+  line.lang=voice?.lang||locale;
+  current=line;
+  line.onerror=()=>{if(current===line)note.textContent=unavailable};
+  line.onend=()=>{if(current===line)current=null};
+  synth.speak(line);
+ }
+ picker.onchange=()=>{
+  preference=picker.value;
+  try{localStorage.setItem(key,preference)}catch{}
+  play();
+ };
+ button.onclick=play;
+ synth?.addEventListener('voiceschanged',refresh);
+ refresh();
+ return {
+  hide(){stop();picker.hidden=button.hidden=true},
+  show(sentence){text=sentence;button.hidden=false;refresh()}
+ };
+}
 const names=pt?['Pronome','Tempo e modo','Verbo']:fr?["Pronoms","Temps et modes","Verbes"]:tr(['Pronombre','Tiempo verbal','Verbo'],['Pronoun','Tense','Verb']);
 const labels=[subjects,times,verbs.map(row=>row[0])];
 const groups=[[[names[0],0,subjects.length]],pt?portuguese.groups:fr?[['Indicatif et futur proche',0,9],['Conditionnel',9,11],['Subjonctif',11,15]]:es?[['Indicativo',0,10],['Subjuntivo',10,16]]:[['Core tenses',0,7],['More perfect forms',7,12],['Conditionals',12,16],['Other future forms',16,17]],
@@ -261,7 +324,6 @@ function lock(){
 function spin(ids){
  if(busy||pools.some(p=>!p.length))return;
  busy=true;done=false;lock();clearTask();
- window.speechSynthesis?.cancel();
  $('q').textContent=tr('Girando…','Spinning…',"En cours…","A rodar…");
  const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1050;
  for(const i of ids){
@@ -281,7 +343,7 @@ function spin(ids){
  },delay);
 }
 function clearTask(){
- $('answers').replaceChildren();$('answers').onsubmit=null;$('msg').className='';$('msg').textContent='';$('voice').hidden=true;
+ $('answers').replaceChildren();$('answers').onsubmit=null;$('msg').className='';$('msg').textContent='';audioPlayer.hide();
 }
 function normalize(text){
  if(extra)return text.normalize().trim().toLowerCase().replace(/’/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ');
@@ -334,8 +396,7 @@ function round(){
   $('msg').className=value===null?'model':'success';
   $('msg').textContent=value===null?tr('Respuesta modelo','Model answer',"Réponse modèle","Resposta modelo"):tr('✓ ¡Muy bien!','✓ Well done!',"✓ Bravo !","✓ Muito bem!");
   $('msg').scrollIntoView({block:'nearest'});
-  $('voice').hidden=!window.speechSynthesis||(!es&&verbs[v][0]==='read'&&[2,6,8,10,14].includes(t));
-  $('voice').onclick=()=>{const u=new SpeechSynthesisUtterance(model);u.lang=tr('es-ES','en-GB',"fr-FR","pt-PT");speechSynthesis.speak(u)};
+  if(es||extra||verbs[v][0]!=='read'||![2,6,8,10,14].includes(t))audioPlayer.show(model);
  }
  if(mode===2){action(form,tr('Ver respuesta','Show answer',"Voir la réponse","Ver resposta"),()=>finish(null));return}
  if(mode===1){

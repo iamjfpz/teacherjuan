@@ -47,8 +47,8 @@ const pages={
  courses:[[0,'All school years','english/']],
  early:[[3,'Vocabulary · Age 4','english/age-4/vocabulary/'],[3,'Vocabulary · Age 5','english/age-5/vocabulary/'],[2,'Early years review','english/infant-review/'],[0,'All school years','english/']],
  tests:[[6,'English level test','english/level-test/'],[2,'Cambridge English · Young Learners',cambridge]],
- resources:[[7,'Kids Can · Vocabulary','vocabulary'],[2,'Kids Can · Grammar','grammar'],[3,'Early years worksheets','early'],[10,'Summer activities','summer']],
- ...Object.fromEntries(['grammar','vocabulary'].map(subject=>[subject,years.map(n=>[7,'Year '+n+' · PDF ↓','english/kids-can/kids-can-'+n+'-'+subject+'.pdf'])]))
+ resources:[[3,'Early years worksheets','early'],[10,'Summer activities','summer']],
+
 };
 let i=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');

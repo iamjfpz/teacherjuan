@@ -384,34 +384,10 @@ function setLocale(code){
  });
  drawMenu(data);
  drawStory();
- drawExtras();
+
 
 }
-const resources = [
-  {
-    "subject": "vocabulary",
-    "bytes": [
-      2359272,
-      5535632,
-      2536200,
-      4416780,
-      19335848,
-      6536455
-    ]
-  },
-  {
-    "subject": "grammar",
-    "bytes": [
-      1891654,
-      3768341,
-      2497421,
-      4953009,
-      1904133,
-      6901800
-    ]
-  }
-];
-let year = 1;
+
 let locale='es';
 try{if(localStorage.getItem('homeLanguage')==='en')locale='en'}catch{}
 setLocale(locale);
@@ -447,60 +423,3 @@ $('#cheeky').onclick=e=>{
  if(e.target===e.currentTarget && !e.target.matches(':hover'))e.target.close();
 };
 if(location.hash==='#cheeky')$('#cheeky').showModal();
-
-function drawExtras(){
- const dialog=$('#extras');
- const name=english?'Other resources':'Otros recursos';
- $('#extras-title').textContent=name;
- dialog.querySelector('.close').ariaLabel=english?'Close':'Cerrar';
- drawWorksheets();
- {
-  const button=document.createElement('button');
-  button.type='button';
-  button.className='story-box extra-box';
-  button.textContent=name;
-  button.setAttribute('aria-haspopup','dialog');
-  button.onclick=()=>dialog.showModal();
-  $('#idiomas').append(button);
- }
-}
-
-function drawWorksheets(){
- $('#extras .dialog-body p').textContent=english
-  ? 'Extra vocabulary and grammar practice worksheets for the Kids Can primary school materials.'
-  : 'Fichas de refuerzo de vocabulario y gramática de los materiales Kids Can para Primaria.';
- $('#courses legend').textContent=english?'Choose your school year':'Elige tu curso de Primaria';
- const courses=$('#courses div');
- courses.replaceChildren();
- for(let n=1;n<=6;n++){
-  const button=document.createElement('button');
-  button.type='button';
-  button.textContent=english?'Year '+n:n+'.º';
-  button.setAttribute('aria-pressed',String(n===year));
-  button.onclick=()=>{
-   year=n;
-   for(const option of courses.children)option.setAttribute('aria-pressed',String(option===button));
-   showDownloads();
-  };
-  courses.append(button);
- }
- showDownloads();
-}
-function showDownloads(){
- const level=english?'Year '+year:year+'.º de Primaria';
- $('#worksheets').replaceChildren(...resources.map(({subject,bytes})=>{
-  const link=document.createElement('a');
-  link.download='kids-can-'+year+'-'+subject+'.pdf';
-  link.href='english/kids-can/'+link.download;
-  const title=document.createElement('strong');
-  title.textContent=subject==='grammar'?'Grammar Kids Can':english?'Kids Can Vocabulary':'Vocabulario Kid’s Can';
-  const info=document.createElement('small');
-  const size=(bytes[year-1]/1000000).toLocaleString(english?'en':'es',{maximumFractionDigits:1});
-  info.textContent=level+' · PDF · '+size+' MB';
-  const action=document.createElement('span');
-  action.textContent=english?'↓ Download':'↓ Descargar';
-  link.append(title,info,action);
-  return link;
- }));
-}
-if(location.hash==='#otros-recursos')$('#extras').showModal();

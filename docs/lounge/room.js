@@ -37,6 +37,7 @@ const pages={
   [6,'Movers',cambridge+'movers/'],
   [6,'Flyers',cambridge+'flyers/'],
   [6,'Modelos de examen',cambridge+'flyers/preparation/#exam-essentials'],
+  [6,'Información para candidatos y padres','https://www.cambridgeenglish.org/Images/153312-yle-information-for-candidates.pdf'],
  ],
  school:[[3,'Early Years','nursery'],[2,'Primary School','primary'],[6,'BEDA','beda'],[0,'Families'],[10,'Events & Projects','events'],[7,'School Resources','resources'],[8,'Cheeky’s Journey Home','story']],
  events:[[10,'Summer activities','summer']],
@@ -81,7 +82,7 @@ function drawCard([icon,label,url],path){
  card.className='card'+(url==='school'?' school':'');
  if(url){
   card.href=Object.hasOwn(pages,url)?'#'+path+'/'+url:url;
-  if(url.endsWith('.pdf'))card.download='';
+  if(url.endsWith('.pdf')&&!url.startsWith('https:'))card.download='';
   if(url.startsWith('https:')){card.target='_blank';card.rel='noopener noreferrer'}
  }
  if(icon===8 && url?.startsWith('https:')){

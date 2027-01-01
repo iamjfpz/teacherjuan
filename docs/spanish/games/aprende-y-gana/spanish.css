@@ -1,0 +1,18 @@
+header::after {
+ content:"";width:min(26%,220px);aspect-ratio:1;right:2%;
+ background:url(../../../lounge/friends.webp) 0 100% / 300% 200% no-repeat;
+ transform:translateY(-50%) scaleX(-1);
+}
+header :is(h1,p){max-width:72%}
+nav a{background:#e2edde;border-radius:20px;padding:9px 16px;text-decoration:none}
+#feedback h2{color:#984122}
+#feedback.correct h2{color:#137143}
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tile{font-size:.92rem;padding:8px;overflow-wrap:anywhere}
+ .art{min-height:75px;font-size:2.2rem}
+ .actions form,input#answer{flex-basis:100%}
+ header small{font-size:.7rem;letter-spacing:.07em}
+ header h1{font-size:clamp(26px,7vw,34px)}
+ .grid button{padding:9px;overflow-wrap:anywhere}
+}

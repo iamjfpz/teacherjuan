@@ -1,4 +1,5 @@
-const es=new URLSearchParams(location.search).get('lang')==='es', l=+es
+const spanishEdition=document.documentElement.lang==='es'
+const es=spanishEdition||new URLSearchParams(location.search).get('lang')==='es', l=+es
 const t=(a,b)=>es?b:a, title=t('Learn and Win','Aprende y gana')
 document.documentElement.lang=t('en','es')
 document.title=title
@@ -21,11 +22,16 @@ const button=(text,action,style='')=>`<button class="${style}" onclick="${action
 let g,level=0,limit=60,round,bank,index,score,teams,remaining,deadline,interval,paused,extra,letters,chosen,locked,board,historyRows
 function shell(content){
  clearInterval(interval)
+ if(spanishEdition){
+  const back=g==null?'<a href="../">← Juegos</a>':button('← '+title,'menu()')
+  app.innerHTML='<nav>'+back+'<a href="../../../#welcome/es">⌂ Inicio</a></nav>'+content
+  return
+ }
  app.innerHTML=`<nav><a href="../../${t('english','spanish')}/games/">← ${t('Games','Juegos')}</a>${g==null?'<a href="?lang='+t('es','en')+'">'+t('Español','English')+'</a>':button('↩ '+title,'menu()')}</nav>`+content
 }
 function menu(){
  g=null
- shell(`<header><small>ENGLISH · ESPAÑOL &nbsp; / &nbsp; A1 · A2</small><h1>${title}</h1><p>${t('Choose a game to begin.','Elige un juego para empezar.')}</p></header><div class="grid">${games.map(([icon,...names],i)=>button('<span class="art"><small>'+String(i+1).padStart(2,'0')+'</small>'+icon+'</span>'+names[l],'setup('+i+')','tile')).join('')}</div>`)
+ shell(`<header><small>${spanishEdition?'ESPAÑOL':'ENGLISH · ESPAÑOL'} &nbsp; / &nbsp; A1 · A2</small><h1>${title}</h1><p>${t('Choose a game to begin.','Elige un juego para empezar.')}</p></header><div class="grid">${games.map(([icon,...names],i)=>button('<span class="art"><small>'+String(i+1).padStart(2,'0')+'</small>'+icon+'</span>'+names[l],'setup('+i+')','tile')).join('')}</div>`)
 }
 function setup(i){
  g=i
@@ -168,7 +174,8 @@ function resolve(ok,expired=false){
  }
  for(const id of ['choices','entry','actions'])$(id).hidden=true
  document.querySelector('.pause').hidden=true
- $('feedback').innerHTML='<h2>'+(expired?t('Time is up','Tiempo agotado'):ok?'✓ +'+points:t('Answer','Respuesta'))+' · '+w.a+'</h2>'+button(t('Continue','Continuar'),'next()','go')
+ $('feedback').classList.toggle('correct',ok)
+ $('feedback').innerHTML='<h2>'+(expired?t('Time is up','Tiempo agotado'):ok?(spanishEdition?'¡Muy bien! +':'✓ +')+points:t('Answer','Respuesta'))+' · '+w.a+'</h2>'+button(t('Continue','Continuar'),'next()','go')
  $('feedback').lastChild.focus()
 }
 function finish(){

@@ -8,15 +8,19 @@ const backLink = document.querySelector('[data-back]');
     : page.startsWith('french/') ? 'fr' : page.startsWith('portuguese/') ? 'pt' : 'en';
   const [name, position, back, home] = {
     es: ['Don Alonso', '0% 100%', 'Atrás', 'Inicio'],
-    en: ['Inspector Pip', '100% 0%', 'Back', 'Home'],
+    en: ['Cheeky Monkey', '100% 0%', 'Back', 'Home'],
     fr: ['Gaston', '50% 100%', 'Retour', 'Accueil'],
     pt: ['Luzia', '100% 100%', 'Voltar', 'Início']
   }[lang];
   const guide = document.createElement('a');
   guide.href = new URL('#' + lang, root);
-  guide.title = name;
+
   guide.ariaLabel = name;
   guide.style.cssText = 'background:transparent url(' + new URL('lounge/friends.webp',root) + ') ' + position + ' / 300% 200% no-repeat;width:54px;height:54px;padding:0;align-self:center;border-radius:0';
+  if (lang === 'en') {
+    guide.style.backgroundImage = 'url(' + new URL('guests/cheeky.webp',root) + ')';
+    guide.style.backgroundSize = 'contain';
+  }
   const start = nav.querySelector('a:last-child');
   if (!start || start === backLink) return;
   start.href = new URL('#welcome/' + lang, root);

@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const codes=['es','en','fr','pt'];
-const names=['Don Alonso','Inspector Pip','Gaston','Luzia'];
+const names=['Don Alonso','Cheeky Monkey','Gaston','Luzia'];
 const positions=['0% 100%','100% 0%','50% 100%','100% 100%'];
 const flags=[
 '<rect width="60" height="36" fill="#b21927"/><rect y="9" width="60" height="18" fill="#ffca39"/><path d="M15 15H23V21Q19 27 15 21Z" fill="#b32b28" stroke="#fff1ba"/><path d="M15 14L14 11L17 12L19 10L21 12L24 11L23 14Z" fill="#a96b21"/>',
@@ -16,22 +16,23 @@ const copy=[
  ['Boas-vindas a','Aprende línguas em qualquer idade com atividades interativas, leituras e fichas para descarregar, organizadas por níveis com o QECR como referência.','Tomamos um chá enquanto aprendemos?','Vamos aprender português!','Começar','Anterior','Seguinte','Voltar','Início','Em construção']
 ];
 const labels=[
- ['','Libros de lectura','Manuales','Fichas para peques','La ruleta de los verbos','Juegos','Prueba de nivel','Otros recursos','El viaje de regreso de Cheeky','Audios y vídeos','Actividades de verano'],
- ['MDLV School','Reading','Coursebooks','Early years worksheets','The Verb Wheel','Games','Test your level','Other resources','Cheeky’s Journey Home','Audio & video','Summer activities'],
- ['','Lectures','Manuels','Fiches pour les petits','La roue des verbes','Jeux','Test de niveau','Autres ressources','Le retour de Cheeky','Audios et vidéos','Activités d’été'],
- ['','Leituras','Manuais','Fichas para os mais pequenos','A roleta dos verbos','Jogos','Teste de nível','Outros recursos','O regresso de Cheeky','Áudio e vídeo','Atividades de verão']
+ ['','Libros de lectura','Manuales','Fichas para peques','La ruleta de los verbos','Juegos','Prueba de nivel','Otros recursos','','Audios y vídeos','Actividades de verano'],
+ ['MDLV School','Reading','Coursebooks','Early years worksheets','The Verb Wheel','Games','Test your level','Other resources','','Audio & video','Summer activities'],
+ ['','Lectures','Manuels','Fiches pour les petits','La roue des verbes','Jeux','Test de niveau','Autres ressources','','Audios et vidéos','Activités d’été'],
+ ['','Leituras','Manuais','Fichas para os mais pequenos','A roleta dos verbos','Jogos','Teste de nível','Outros recursos','','Áudio e vídeo','Atividades de verão']
 ];
 const cambridge='https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/';
 const years=Array.from({length:6},(_,i)=>i+1);
 const ages=[3,4,5];
 const targets=[
- ['', 'spanish/reading/','spanish/','','games/gira-y-conjuga.html','spanish/games/','spanish/level-test/','','story','story'],
- ['school','english/reading/','courses','early','games/spin-and-speak.html','english/games/','tests','resources','story','story','summer'],
+ ['', 'spanish/reading/','spanish/','','games/gira-y-conjuga.html','spanish/games/','spanish/level-test/','','',''],
+ ['school','english/reading/','courses','early','games/spin-and-speak.html','english/games/','tests','resources','','','summer'],
  {4:'french/'},{4:'portuguese/'}
 ];
 const pages={
- school:[[3,'Early Years','nursery'],[2,'Primary School','primary'],[6,'Cambridge Exams',cambridge],[0,'Families'],[10,'Events & Projects','events'],[7,'School Resources','resources'],[8,labels[1][8],'story']],
- events:[[10,'Summer activities','summer'],[8,labels[1][8],'story']],
+ story:[[8,'Watch in English','https://www.youtube.com/watch?v=VzPDCUiP7T8'],[8,'Watch in Spanish','https://www.youtube.com/watch?v=ZiN2ID_BIMU']],
+ school:[[3,'Early Years','nursery'],[2,'Primary School','primary'],[6,'Cambridge Exams',cambridge],[0,'Families'],[10,'Events & Projects','events'],[7,'School Resources','resources'],[8,'Cheeky’s Journey Home','story']],
+ events:[[10,'Summer activities','summer']],
  primary:years.map(n=>[2,'Year '+n,'english/year-'+n+'/']),
  nursery:ages.map(n=>[3,'Age '+n,'english/age-'+n+'/']),
  summer:ages.map(n=>[10,'My Summer Adventures · Age '+n,'english/age-'+n+'/summer/']),
@@ -50,7 +51,7 @@ function showGuest(){
  document.querySelectorAll('.guest').forEach(el=>el.ariaLabel=names[i]);
  ['hello','intro','tea','invitation','start'].forEach((id,j)=>$(id).textContent=c[j]);
  $('flag').innerHTML='<svg aria-hidden="true" viewBox="0 0 60 36">'+flags[i]+'</svg>';
- $('name').textContent=names[i];
+
  $('choose').textContent=['Cambiar idioma','Change language','Changer de langue','Mudar de língua'][i];
  $('switcher').ariaLabel=$('choose').textContent;
  $('prev').ariaLabel=c[5];
@@ -72,7 +73,7 @@ function drawCard([icon,label,url],path){
  const card=document.createElement(url?'a':'div');
  card.className='card'+(url==='school'?' school':'');
  if(url){
-  card.href=Object.hasOwn(pages,url)||url==='story'?'#'+path+'/'+url:url;
+  card.href=Object.hasOwn(pages,url)?'#'+path+'/'+url:url;
   if(url.endsWith('.pdf'))card.download='';
   if(url.startsWith('https:')){card.target='_blank';card.rel='noopener noreferrer'}
  }
@@ -90,7 +91,7 @@ function drawCard([icon,label,url],path){
 }
 function route(){
  const hash=location.hash.slice(1);
- const parts=(hash==='cheeky'?'es/story':hash==='otros-recursos'?'en/resources':hash).split('/');
+ const parts=(hash==='cheeky'?'en/school':hash==='otros-recursos'?'en/resources':hash).split('/');
  const welcome=!codes.includes(parts[0]);
  i=Math.max(0,codes.indexOf(welcome?parts[1]:parts[0]));
  showGuest();
@@ -99,7 +100,7 @@ function route(){
  window.scrollTo(0,0);
  if(welcome)return;
  const root=labels[i].map((s,k)=>[k,s,targets[i][k]]).filter(row=>row[1]);
- pages.story=[[8,i?'Watch in English':'Ver en inglés','https://www.youtube.com/watch?v=VzPDCUiP7T8'],[8,i?'Watch in Spanish':'Ver en español','https://www.youtube.com/watch?v=ZiN2ID_BIMU']];
+
  let rows=root,title=copy[i][3];
  const path=[codes[i]];
  for(const part of parts.slice(1)){

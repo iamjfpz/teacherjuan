@@ -7,15 +7,37 @@
   <link rel="stylesheet" href="../../assets/css/theme.css">
   <link rel="stylesheet" href="../../assets/css/styles.css">
   <script defer src="../../assets/js/navigation.js"></script>
+  <style>
+    .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px;max-width:820px;margin:auto}
+    .shelf a{background:#fffaf0;color:var(--pine);padding:20px;text-decoration:none;text-align:center;border-radius:22px;box-shadow:0 5px #dfc79c}
+    .shelf a:hover{transform:translateY(-3px)}
+    .shelf img{width:min(100%,300px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:14px}
+    .shelf h2{margin:12px 0 6px}
+    .shelf p{margin:0 0 16px}
+    .shelf strong{color:var(--clay)}
+  </style>
 </head>
 <body>
   <div class="site-path" role="navigation" aria-label="Navegación">
-  <a data-back href="../">← Volver</a>
+  <a data-back href="../../#es">← Volver</a>
   <a href="../../" aria-label="Volver a la página inicial">⌂ Inicio</a>
 </div>
   <main class="library">
-    <header><span>Español · Lecturas</span><h1>Clásicos ilustrados</h1></header>
-    <article style="max-width:480px;margin:auto;text-align:center"><a href="don-quijote/"><img src="don-quijote/cover.webp" width="460" height="460" alt="Don Quijote de la Mancha" style="width:100%;height:auto;border-radius:12px"></a><h2>Don Quijote de la Mancha</h2><p>Miguel de Cervantes · A2–B1 · 46 páginas</p><a class="more" href="don-quijote/">Leer el libro →</a></article>
+    <header><span>Español</span><h1>Libros de lectura</h1></header>
+    <div class="shelf">
+      <a href="clasicos/">
+        <img src="b1/azabache/cover.webp" alt="">
+        <h2>Clásicos</h2>
+        <p>35 lecturas ilustradas · A0–C2</p>
+        <strong>Elegir nivel →</strong>
+      </a>
+      <a href="don-quijote/">
+        <img src="don-quijote/cover.webp" alt="">
+        <h2>Don Quijote de la Mancha</h2>
+        <p>Miguel de Cervantes · A2–B1 · 46 páginas</p>
+        <strong>Leer el libro →</strong>
+      </a>
+    </div>
   </main>
 </body>
 </html>

@@ -36,7 +36,7 @@ const pages={
  primary:years.map(n=>[2,'Year '+n,'english/year-'+n+'/']),
  nursery:ages.map(n=>[3,'Age '+n,'english/age-'+n+'/']),
  summer:ages.map(n=>[10,'My Summer Adventures · Age '+n,'english/age-'+n+'/summer/']),
- courses:[[2,'English LAB · Primary','games/english-lab.html'],[0,'All school years','english/']],
+ courses:[[0,'All school years','english/']],
  early:[[3,'Vocabulary · Age 4','english/age-4/vocabulary/'],[3,'Vocabulary · Age 5','english/age-5/vocabulary/'],[2,'Early years review','english/infant-review/'],[0,'All school years','english/']],
  tests:[[6,'English level test','english/level-test/'],[2,'Cambridge English · Young Learners',cambridge]],
  resources:[[7,'Kids Can · Vocabulary','vocabulary'],[2,'Kids Can · Grammar','grammar'],[3,'Early years worksheets','early'],[10,'Summer activities','summer']],

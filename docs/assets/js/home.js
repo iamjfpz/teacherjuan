@@ -41,10 +41,6 @@ const original = [
     "en": {
       "links": [
         {
-          "label": "English LAB · Primaria",
-          "href": "games/english-lab.html"
-        },
-        {
           "label": "Elige tu curso · Infantil y Primaria",
           "href": "english/"
         }
@@ -168,10 +164,6 @@ const original = [
         {
           "label": "English LAB · Primaria",
           "href": "games/english-lab.html"
-        },
-        {
-          "label": "English Club · Primaria",
-          "href": "games/english-club.html"
         },
         {
           "label": "Todos los juegos de inglés",

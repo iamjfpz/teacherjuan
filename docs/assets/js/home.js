@@ -91,16 +91,16 @@ const original = [
     "en": {
       "links": [
         {
-          "label": "Fichas de vocabulario · 4 años",
-          "href": "english/age-4/vocabulary/"
+          "label": "1º Infantil",
+          "href": "english/age-3/"
         },
         {
-          "label": "Fichas de vocabulario · 5 años",
-          "href": "english/age-5/vocabulary/"
+          "label": "2º Infantil",
+          "href": "english/age-4/"
         },
         {
-          "label": "Repaso general de Infantil",
-          "href": "english/infant-review/"
+          "label": "3º Infantil",
+          "href": "english/age-5/"
         },
         {
           "label": "Recursos por curso",
@@ -250,16 +250,16 @@ const original = [
     "en": {
       "links": [
         {
-          "label": "My Summer Adventures · 3 años",
-          "href": "english/age-3/summer/"
+          "label": "1º Infantil",
+          "href": "english/age-3/"
         },
         {
-          "label": "My Summer Adventures · 4 años",
-          "href": "english/age-4/summer/"
+          "label": "2º Infantil",
+          "href": "english/age-4/"
         },
         {
-          "label": "My Summer Adventures · 5 años",
-          "href": "english/age-5/summer/"
+          "label": "3º Infantil",
+          "href": "english/age-5/"
         }
       ]
     },
@@ -319,7 +319,7 @@ let english=false;
 const categories=[
  ['Reading books','Illustrated classics and graded readers'],
  ['Coursebooks','Learn step by step, level by level'],
- ['Worksheets for little ones','Printable preschool and primary activities'],
+ ['Worksheets for little ones','Printable Pre-Primary and Primary activities'],
  ['The Verb Wheel','Practise pronouns, tenses and verbs'],
  ['Games','Learn as you play'],
  ['Test your level','Find out your language level'],
@@ -330,8 +330,8 @@ const translations={
  'Explorar recursos de inglés':'Explore English resources',
  'Los audios y vídeos de inglés todavía no tienen una sección propia.':'English audio and video do not yet have a dedicated section.',
  'Lecturas en español':'Spanish reading',
- 'Elige tu curso · Infantil y Primaria':'Choose your year · Preschool and primary',
- 'Repaso general de Infantil':'Preschool review',
+ 'Elige tu curso · Infantil y Primaria':'Choose your year · Pre-Primary and Primary',
+ 'Repaso general de Infantil':'Pre-Primary review',
  'Recursos por curso':'Resources by school year',
  'Explorar recursos de español':'Explore Spanish resources',
  'Ver todos los niveles':'View all levels',
@@ -347,7 +347,7 @@ const translations={
 };
 function translate(s){
  if(!english)return s.replace('Test your level · English','Prueba de nivel · Inglés').replace('Test your level','Prueba de nivel').replace('Reading ·','Lecturas ·');
- return translations[s]||s.replace('Primaria','Primary').replace('Infantil','Preschool').replace('Vídeos','Videos').replace('Fichas de vocabulario','Vocabulary worksheets').replace(/(\d) años/,'Age $1');
+ return translations[s]||s.replace('Primaria','Primary').replace('Infantil','Pre-Primary').replace('Vídeos','Videos').replace('Fichas de vocabulario','Vocabulary worksheets').replace(/(\d) años/,'Age $1');
 }
 const $=s=>document.querySelector(s);
 const labels=[

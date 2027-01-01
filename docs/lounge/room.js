@@ -17,7 +17,7 @@ const copy=[
 ];
 const labels=[
  ['','Libros de lectura','Manuales','Fichas para peques','La ruleta de los verbos','Juegos','Prueba de nivel','Otros recursos','','Audios y vídeos','Actividades de verano'],
- ['MDLV School','Reading','Coursebooks','Early years worksheets','The Verb Wheel','Games','Test your level','Other resources','','Audio & video','Summer activities'],
+ ['MDLV School','Reading','Coursebooks','Pre-Primary','The Verb Wheel','Games','Test your level','Other resources','','Audio & video','Summer activities'],
  ['','Lectures','Manuels','Fiches pour les petits','La roue des verbes','Jeux','Test de niveau','Autres ressources','','Audios et vidéos','Activités d’été'],
  ['','Leituras','Manuais','Fichas para os mais pequenos','A roleta dos verbos','Jogos','Teste de nível','Outros recursos','','Áudio e vídeo','Atividades de verão']
 ];
@@ -29,6 +29,7 @@ const targets=[
  ['school','english/reading/','courses','early','games/spin-and-speak.html','english/games/','tests','resources','','','summer'],
  {4:'french/'},{4:'portuguese/'}
 ];
+const infantil=ages.map(n=>[3,(n-2)+'º Infantil','english/age-'+n+'/']);
 const pages={
  story:[[8,'Watch in English','https://www.youtube.com/watch?v=VzPDCUiP7T8'],[8,'Watch in Spanish','https://www.youtube.com/watch?v=ZiN2ID_BIMU']],
  beda:[
@@ -39,15 +40,15 @@ const pages={
   [6,'Modelos de examen',cambridge+'flyers/preparation/#exam-essentials'],
   [6,'Información para candidatos y padres','https://www.cambridgeenglish.org/Images/153312-yle-information-for-candidates.pdf'],
  ],
- school:[[3,'Early Years','nursery'],[2,'Primary School','primary'],[6,'BEDA','beda'],[0,'Families'],[10,'Events & Projects','events'],[7,'School Resources','resources'],[8,'Cheeky’s Journey Home','story']],
+ school:[[3,'Pre-Primary','nursery'],[2,'Primary','primary'],[6,'BEDA','beda'],[0,'Families'],[10,'Events & Projects','events'],[7,'School Resources','resources'],[8,'Cheeky’s Journey Home','story']],
  events:[[10,'Summer activities','summer']],
  primary:years.map(n=>[2,'Year '+n,'english/year-'+n+'/']),
- nursery:ages.map(n=>[3,'Age '+n,'english/age-'+n+'/']),
- summer:ages.map(n=>[10,'My Summer Adventures · Age '+n,'english/age-'+n+'/summer/']),
+ nursery:infantil,
+ summer:infantil,
  courses:[[0,'All school years','english/']],
- early:[[3,'Vocabulary · Age 4','english/age-4/vocabulary/'],[3,'Vocabulary · Age 5','english/age-5/vocabulary/'],[2,'Early years review','english/infant-review/'],[0,'All school years','english/']],
+ early:infantil,
  tests:[[6,'English level test','english/level-test/'],[2,'Cambridge English · Young Learners',cambridge]],
- resources:[[3,'Early years worksheets','early'],[10,'Summer activities','summer']],
+ resources:[[3,'Pre-Primary','early'],[10,'Summer activities','summer']],
 
 };
 let i=0;

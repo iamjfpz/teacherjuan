@@ -31,7 +31,13 @@ const targets=[
 ];
 const pages={
  story:[[8,'Watch in English','https://www.youtube.com/watch?v=VzPDCUiP7T8'],[8,'Watch in Spanish','https://www.youtube.com/watch?v=ZiN2ID_BIMU']],
- school:[[3,'Early Years','nursery'],[2,'Primary School','primary'],[6,'Cambridge Exams',cambridge],[0,'Families'],[10,'Events & Projects','events'],[7,'School Resources','resources'],[8,'Cheeky’s Journey Home','story']],
+ beda:[
+  [6,'Preparar examenes YLE',cambridge],
+  [6,'Starters',cambridge+'starters/'],
+  [6,'Movers',cambridge+'movers/'],
+  [6,'Flyers',cambridge+'flyers/'],
+ ],
+ school:[[3,'Early Years','nursery'],[2,'Primary School','primary'],[6,'BEDA','beda'],[0,'Families'],[10,'Events & Projects','events'],[7,'School Resources','resources'],[8,'Cheeky’s Journey Home','story']],
  events:[[10,'Summer activities','summer']],
  primary:years.map(n=>[2,'Year '+n,'english/year-'+n+'/']),
  nursery:ages.map(n=>[3,'Age '+n,'english/age-'+n+'/']),

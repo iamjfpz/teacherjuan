@@ -123,7 +123,9 @@ const original = [
     }
   },
   {
-    "title": "Ruleta de verbos",
+    "title": "La ruleta de los verbos",
+    "pt": {"links":[{"label":"A roleta dos verbos","href":"portuguese/"}]},
+    "fr": {"links":[{"label":"La roue des verbes","href":"french/"}]},
     "desc": "Practica pronombres, tiempos y verbos",
     "region": {
       "x": 20.634,
@@ -134,7 +136,7 @@ const original = [
     "en": {
       "links": [
         {
-          "label": "Spin & Speak",
+          "label": "The Verb Wheel",
           "href": "games/spin-and-speak.html"
         }
       ]
@@ -142,7 +144,7 @@ const original = [
     "es": {
       "links": [
         {
-          "label": "Gira y conjuga",
+          "label": "La ruleta de los verbos",
           "href": "games/gira-y-conjuga.html"
         }
       ]
@@ -285,6 +287,12 @@ const langs=[...document.querySelectorAll('.language')];
 let current,opener;
 function openCategory(item,button){
   current=item;opener=button;
+  const portugueseButton=langs.find(b=>b.dataset.lang==='pt');
+  portugueseButton.hidden=!item.pt;
+  portugueseButton.textContent=english?'Portuguese':'Portugués';
+  const frenchButton=langs.find(b=>b.dataset.lang==='fr');
+  frenchButton.hidden=!item.fr;
+  frenchButton.textContent=english?'French':'Francés';
   document.getElementById('modal-title').textContent=item.title;
   document.getElementById('modal-desc').textContent=item.desc;
   document.getElementById('path').hidden=true;
@@ -303,7 +311,7 @@ for(const item of data){
 for(const lang of langs)lang.addEventListener('click',()=>{
   const code=lang.dataset.lang, selection=current[code];
   langs.forEach(b=>b.setAttribute('aria-pressed',String(b===lang)));
-  document.getElementById('path-title').textContent=code==='en'?'English LAB':'Spanish LAB';
+  document.getElementById('path-title').textContent=code==='pt'?'Português':code==='fr'?'Français':code==='en'?'English LAB':'Spanish LAB';
   const note=document.getElementById('path-note');note.textContent=selection.note||'';note.hidden=!selection.note;
   document.getElementById('path-list').replaceChildren(...selection.links.map(({label,href})=>{
     const li=document.createElement('li');const a=document.createElement('a');a.textContent=label;a.href=href;
@@ -320,7 +328,7 @@ const categories=[
  ['Reading books','Illustrated classics and graded readers'],
  ['Coursebooks','Learn step by step, level by level'],
  ['Worksheets for little ones','Printable preschool and primary activities'],
- ['Verb wheel','Practise pronouns, tenses and verbs'],
+ ['The Verb Wheel','Practise pronouns, tenses and verbs'],
  ['Games','Learn as you play'],
  ['Test your level','Find out your language level'],
  ['Audio and video','Listen, understand and practise pronunciation'],
@@ -336,7 +344,7 @@ const translations={
  'Explorar recursos de español':'Explore Spanish resources',
  'Ver todos los niveles':'View all levels',
  'Las fichas infantiles de español todavía no están publicadas.':'Spanish worksheets for young children are not yet available.',
- 'Gira y conjuga':'Spin and conjugate',
+ 'La ruleta de los verbos':'The Verb Wheel',
  'Todos los juegos de inglés':'All English games',
  'Juegos de español':'Spanish games',
  'Materiales de examen YLE':'YLE exam materials',
@@ -351,7 +359,7 @@ function translate(s){
 }
 const $=s=>document.querySelector(s);
 const labels=[
- ['footer span','Learning resources · English and Spanish'],['.dialog-body p','Which language would you like to study?'],
+ ['footer span','Learning resources · English, Spanish, French and Portuguese'],['.dialog-body p','Which language would you like to study?'],
  ['.scene-scroll','Interactive library illustration','aria-label'],['.scene','Explore the resource boxes','aria-label'],
  ['.scene-art','A teacher reading to children in a cosy library with storybook characters and boxes of learning resources.','alt'],
  ['#idiomas','Library sections','aria-label'],['.footer-languages','Quick links by language','aria-label'],['#close','Close','aria-label'],

@@ -1,57 +1,29 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gira y conjuga</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#153646;text-align:center;font:17px Georgia, "Times New Roman", serif;padding:18px 8px}header{color:#147369;font-weight:800;letter-spacing:2px;font-size:13px}h1{font: bold clamp(30px,5vw,48px) Georgia;margin:12px}button,select,input{font:inherit;border:1px solid #b4cbc6;background:white;color:inherit;padding:10px;border-radius:12px;margin:4px;max-width:95%}button,select,summary{cursor:pointer;touch-action:manipulation}button:hover{box-shadow:0 0 0 3px #8cdac8}#w{display:flex;justify-content:center;margin:15px auto;max-width:930px}#w button{background:none;border:0;padding:0;width:33%;margin:0;position:relative;font-size:clamp(12px,2.4vw,18px);font-weight:bold}canvas{width:96%;display:block;margin:14px auto 6px;transition:transform 1.25s cubic-bezier(.15,.7,.15,1)}#w button:before{content:"▼";position:absolute;top:-3px;left:50%;transform:translateX(-50%);z-index:1;font-size:22px}#all,#check{background:#11695f;color:white;font-weight:bold;padding:12px 24px}section,details{max-width:760px;margin:14px auto;background:white;padding:15px;border-radius:18px}label{display:inline-block;padding:5px}#q{font:bold 23px Georgia;margin:12px}#msg{font-weight:bold;color:#12695c}button:disabled{opacity:.7}summary{font-weight:bold}input[type=checkbox]{accent-color:#11695f}
-</style>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La ruleta de los verbos</title>
+
 <link rel="stylesheet" href="../assets/css/theme.css">
 <script defer src="../assets/js/navigation.js"></script>
+<link rel="stylesheet" href="wheels.css">
+<script defer src="wheels.js"></script>
+<body>
 <div class="site-path" role="navigation" aria-label="Navegación">
   <a data-back href="../spanish/games/">← Volver</a>
   <a href="../" aria-label="Volver a la página inicial">⌂ Inicio</a>
 </div>
 
-<header>✳ SPANISH LAB</header><h1>Gira y conjuga</h1>Toca una ruleta para cambiar solo ese dato o gira las tres.
-<div id="w"></div><button id="all">↻ Girar las tres</button>
-<section><select id="mode" aria-label="Modo"><option>Elegir respuesta</option><option>Escribir respuesta</option></select><button id="voice" aria-label="Escuchar la solución" hidden>🔊</button><button id="full" aria-label="Pantalla completa">⛶</button>
-<div id="q" aria-live="polite"></div><form id="answers"></form><p id="msg" role="status"></p><small id="score"></small></section>
-<details id="settings"><summary>⚙ Ajustes del profesor</summary><p>Marca al menos una opción de cada grupo. Los cambios se aplican al iniciar la partida.</p><div id="groups"></div><button id="start">Nueva partida</button><div id="warn" role="alert"></div></details>
-<script>
-const $=id=>document.getElementById(id), names=['Pronombre','Tiempo','Verbo'],
-data=[['Yo','Tú','Él','Ella','Usted','Nosotros','Nosotras','Vosotros','Vosotras','Ellos','Ellas','Ustedes'],['Presente','Indefinido','Imperfecto','Futuro','Condicional'],['hablar','bailar','estudiar','trabajar','cantar','viajar','comer','beber','aprender','leer','vivir','escribir','abrir','subir','recibir']],
-tails=['inglés','en casa','francés','en Madrid','en el coro','en tren','fruta','agua','español','un cuento','en Toledo','una carta','la puerta','las escaleras','un regalo'],
-ends=[['o as a amos áis an','o es e emos éis en','o es e imos ís en'],['é aste ó amos asteis aron','í iste ió imos isteis ieron'],['aba abas aba ábamos abais aban','ía ías ía íamos íais ían'],['é ás á emos éis án'],['ía ías ía íamos íais ían']];
-function conjugate(v,t,p){
-if(v==='leer'&&t===1)return 'leí leíste leyó leímos leísteis leyeron'.split(' ')[p];
-let k=v.endsWith('ar')?0:v.endsWith('er')?1:2;
-return (t>2?v:v.slice(0,-2))+ends[t][Math.min(k,ends[t].length-1)].split(' ')[p]}
-let pool,pos,angles=[0,0,0],busy=false,done=false,good=0,total=0,key,phrase;
-const pick=n=>Math.floor(Math.random()*n);
-data.forEach((list,i)=>{
-$('groups').insertAdjacentHTML('beforeend','<fieldset><legend>'+names[i]+'</legend>'+list.map((x,j)=>'<label><input type="checkbox" checked value="'+j+'">'+x+'</label>').join('')+'</fieldset>');
-let b=document.createElement('button');b.innerHTML='<canvas width="640" height="640"></canvas><span></span>';$('w').append(b);b.onclick=()=>spin([i])});
-const wheels=[...$('w').children];
-function draw(i){
-let c=wheels[i].firstChild.getContext('2d'),n=pool[i].length,a=2*Math.PI/n;
-c.resetTransform();c.clearRect(0,0,640,640);c.translate(320,320);
-pool[i].forEach((j,k)=>{c.save();c.rotate(k*a-Math.PI/2);c.beginPath();c.moveTo(0,0);c.arc(0,0,310,-a/2,a/2);c.fillStyle='hsl('+[171,215,16][i]+' 58% '+(30+9*(k%2))+'%)';c.fill();c.strokeStyle='white';c.lineWidth=3;c.stroke();c.fillStyle='white';c.textAlign='right';c.font='bold 34px Georgia, serif';c.fillText(data[i][j],285,11,220);c.restore()});c.beginPath();c.arc(0,0,42,0,7);c.fillStyle='#ffdc87';c.fill()}
-function spin(ids){
-if(busy)return;busy=true;$('answers').replaceChildren();$('voice').hidden=true;$('q').textContent='Girando…';$('msg').textContent='';
-ids.forEach(i=>{let n=pool[i].length;pos[i]=n===1?0:(pos[i]+1+pick(n-1))%n;angles[i]=360*(Math.ceil(angles[i]/360)+4)-360*pos[i]/n;wheels[i].firstChild.style.transform='rotate('+angles[i]+'deg)';wheels[i].lastChild.textContent='…'});
-setTimeout(()=>{busy=false;done=false;round()},1300)}
-function round(){
-if(busy)return;
-let [s,t,v]=pos.map((x,i)=>pool[i][x]),p=[0,1,2,2,2,3,3,4,4,5,5,5][s],verb=data[2][v];
-wheels.forEach((b,i)=>{let x=data[i][pool[i][pos[i]]];b.lastChild.textContent=x;b.setAttribute('aria-label','Girar '+names[i]+', '+x)});
-key=conjugate(verb,t,p);phrase=sln=>data[0][s]+' '+sln+' '+tails[v]+'.';
-$('q').textContent=phrase('_____');$('msg').textContent='';let f=$('answers');f.replaceChildren();
-if($('mode').selectedIndex){f.innerHTML='<input aria-label="Forma verbal" required autocomplete="off" placeholder="Escribe el verbo"><button id="check">Comprobar</button>';f.onsubmit=e=>{e.preventDefault();answer(f.firstChild.value.trim().toLowerCase().normalize())}}
-else{let opts=[...new Set([key,...Array.from({length:6},(_,j)=>conjugate(verb,t,(p+j)%6))])].slice(0,3);while(opts.length){let b=document.createElement('button');b.type='button';b.textContent=opts.splice(pick(opts.length),1)[0];b.onclick=()=>answer(b.textContent);f.append(b)}}}
-function answer(x){if(done||busy||!x)return;done=true;total++;good+=Number(x===key);$('q').textContent=phrase(key);$('msg').textContent=x===key?'¡Muy bien!':'La forma correcta es «'+key+'».';
-$('score').textContent='Aciertos: '+good+' de '+total;$('answers').replaceChildren();$('voice').hidden=!window.speechSynthesis}
-$('voice').onclick=()=>{let u=new SpeechSynthesisUtterance(phrase(key));u.lang='es-ES';speechSynthesis.speak(u)};
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>$('msg').textContent='Pantalla completa no disponible');
-$('all').onclick=()=>spin([0,1,2]);$('mode').onchange=()=>{if(!done)round()};
-$('start').onclick=()=>{if(busy)return;let a=[...document.querySelectorAll('fieldset')].map(g=>[...g.querySelectorAll(':checked')].map(x=>+x.value));if(a.some(x=>!x.length)){$('warn').textContent='Falta seleccionar alguna opción en un grupo.';return}
-$('warn').textContent='';$('settings').open=false;pool=a;pos=[0,0,0];good=total=0;done=false;$('voice').hidden=true;$('score').textContent='';angles.fill(0);wheels.forEach((b,i)=>{b.firstChild.style.transform='rotate(0deg)';draw(i)});round()};
-$('start').click()
-</script></html>
-
+<main>
+<header><h1>La ruleta de los verbos</h1>
+<p>Abre cada selector y marca las opciones. Toca cada ruleta para girarla.</p></header>
+<div id="w"></div>
+<div class="tools">
+<button id="all">↻ Girar las tres</button>
+<select id="mode" aria-label="Modo">
+<option>Elegir respuesta</option>
+<option>Escribir respuesta</option>
+<option>Práctica oral</option></select>
+<button id="reset">Nueva partida</button>
+<button id="full" aria-label="Pantalla completa">⛶</button>
+</div>
+<section><h2 id="q" aria-live="polite"></h2>
+<form id="answers"></form><p id="msg" role="status"></p>
+<small id="score"></small><button id="voice" hidden>🔊 Escuchar</button></section>
+</main></body></html>

@@ -1,0 +1,30 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La roue des verbes</title>
+
+<link rel="stylesheet" href="../assets/css/theme.css">
+<script defer src="../assets/js/navigation.js"></script>
+<link rel="stylesheet" href="../games/wheels.css">
+<script defer src="../games/french-verbs.js"></script>
+<script defer src="../games/wheels.js"></script>
+<body>
+<div class="site-path" role="navigation" aria-label="Navigation">
+  <a data-back href="../">← Retour</a>
+  <a href="../" aria-label="Accueil">⌂ Accueil</a>
+</div>
+
+<main>
+<header><h1>La roue des verbes</h1>
+<p>Choisis les options au-dessus de chaque roue, puis touche les roues pour les faire tourner.</p></header>
+<div id="w"></div>
+<div class="tools">
+<button id="all">↻ Tourner les trois roues</button>
+<select id="mode" aria-label="Mode">
+<option>Choisir la réponse</option>
+<option>Écrire la réponse</option>
+<option>Pratique orale</option></select>
+<button id="reset">Nouvelle partie</button>
+<button id="full" aria-label="Plein écran">⛶</button>
+</div>
+<section><h2 id="q" aria-live="polite"></h2>
+<form id="answers"></form><p id="msg" role="status"></p>
+<small id="score"></small><button id="voice" hidden>🔊 Écouter</button></section>
+</main></body></html>

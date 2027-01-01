@@ -104,3 +104,22 @@ dialog { font-family: Georgia, "Times New Roman", serif; }
  #worksheets span{grid-area:3/1}
  #worksheets a{grid-template-columns:1fr;padding:12px}
 }
+
+.languages .language[data-lang=fr]{background:#e6edf7;border-color:#bbc9d8;color:#284461}
+
+.languages .language[data-lang=pt]{background:#ffedc8;color:#624116;border-color:#e4c283}
+.languages .language{padding-inline:8px;overflow-wrap:anywhere}
+
+.swipe-hint{display:none}
+@media (orientation:portrait) and (max-width:900px){
+  footer{display:none}
+  main{min-width:0;grid-template-columns:minmax(0,1fr)}
+  .scene-scroll{overflow:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .scene{width:min(177.68svh,255vw)}
+  .flags button{width:max(6cqw,44px);font-size:max(1.15cqw,11px)}
+  .swipe-hint{
+    display:block;position:absolute;bottom:1%;left:19.6vw;transform:translateX(-20%);
+    font:bold 15px/1.5 Georgia,serif;color:#fff4d8;text-shadow:0 1px 4px #271409,0 0 6px #271409;
+    pointer-events:none;white-space:nowrap
+  }
+}

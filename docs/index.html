@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#6b7d63">
   <title>Juan´s tea chair · Juegos para aprender idiomas</title>
   <meta name="description" content="Un rincón para aprender inglés y español: lecturas, manuales, fichas, juegos y más para niños y adultos.">
-  <link rel="stylesheet" href="assets/css/illustrated-home.css?v=kids-can1">
-  <script defer src="assets/js/home.js?v=kids-can1"></script>
+  <link rel="stylesheet" href="assets/css/illustrated-home.css?v=portrait4">
+  <script defer src="assets/js/home.js?v=portrait4"></script>
 </head>
 <body>
   <main id="inicio">
@@ -15,7 +15,7 @@
       <h1>Juan´s tea chair</h1>
     </div>
     <p class="sr-only" lang="en">Discover a world of languages, stories, games and adventures. A place where children and adults can learn, explore and enjoy.</p>
-    <div class="scene-scroll" aria-label="Ilustración interactiva de la biblioteca">
+    <div class="scene-scroll" aria-label="Ilustración interactiva de la biblioteca" tabindex="0">
       <section class="scene" aria-label="Explora las cajas de recursos en la ilustración">
         <img class="scene-art" src="home/storytime.webp?v=kids-can1" width="1672" height="941" fetchpriority="high" alt="Una biblioteca acogedora con el profesor sentado en un sillón verde, leyendo un cuento a varios niños atentos, junto a personajes de cuentos y cajas de recursos de aprendizaje.">
         <svg class="signs" aria-hidden="true" viewBox="0 0 1672 941" preserveAspectRatio="none">
@@ -24,12 +24,14 @@
             <mask id="paper" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
               <g fill="white" filter="url(#soft)">
                 <path class="es-ink" d="M66 4H550V87H66Z M30 212H620V388H30Z M1190 373H1314V427H1190Z"/>
-                <path class="en-ink" d="M146 464L319 461V539L146 542Z M459 519H624V565H459Z M97 751L304 738V833L97 845Z M398 725L532 720V790L398 796Z M1392 541L1589 544V589L1392 586Z M1446 117L1626 105V148L1446 161Z M1446 722L1617 729V804L1446 797Z M1214 789L1402 794V869L1214 864Z"/>
+                <path d="M398 725L532 720V790L398 796Z"/>
+                <path class="en-ink" d="M146 464L319 461V539L146 542Z M459 519H624V565H459Z M97 751L304 738V833L97 845Z  M1392 541L1589 544V589L1392 586Z M1446 117L1626 105V148L1446 161Z M1446 722L1617 729V804L1446 797Z M1214 789L1402 794V869L1214 864Z"/>
               </g>
             </mask>
           </defs>
           <image href="home/unlettered.webp" width="1672" height="941" mask="url(#paper)"/>
           <g class="es-ink">
+            <g transform="translate(466 751) rotate(-3)" font-size="28"><text>La ruleta</text><text y="31" textLength="130" lengthAdjust="spacingAndGlyphs">de los verbos</text></g>
             <text x="298" y="79" font-size="66" textLength="405" lengthAdjust="spacingAndGlyphs">Bienvenidos a</text>
             <g font-size="34" font-weight="normal" stroke="currentColor" stroke-width=".65">
               <text x="334" y="248">Descubre un mundo de idiomas,</text>
@@ -43,7 +45,7 @@
             <g transform="translate(232 493) rotate(-1)" font-size="33"><text>Kids’</text><text y="34" textLength="159" lengthAdjust="spacingAndGlyphs">worksheets</text></g>
             <text transform="translate(541 555) rotate(-1)" font-size="34" textLength="156" lengthAdjust="spacingAndGlyphs">Coursebooks</text>
             <g transform="translate(200 788) rotate(-3)" font-size="45"><text>Reading</text><text y="42">books</text></g>
-            <g transform="translate(466 756) rotate(-3)" font-size="34"><text>Verb</text><text y="33">wheel</text></g>
+            <g transform="translate(466 756) rotate(-3)" font-size="28"><text>The Verb</text><text y="30">Wheel</text></g>
             <text transform="translate(1489 577) rotate(1)" font-size="42">Games</text>
             <text transform="translate(1536 143) rotate(-4)" font-size="26" textLength="163" lengthAdjust="spacingAndGlyphs">GAMES ROOM</text>
             <g transform="translate(1531 757) rotate(2)" font-size="36"><text>Audio &amp;</text><text y="36">video</text></g>
@@ -55,16 +57,17 @@
           <button type="button" lang="es" aria-label="Español" title="Español"><svg viewBox="0 0 60 36" aria-hidden="true"><rect width="60" height="36" fill="#b21927"/><rect y="9" width="60" height="18" fill="#ffca39"/><path d="M15 15H23V21Q19 27 15 21Z" fill="#b32b28" stroke="#fff1ba"/><path d="M15 14L14 11L17 12L19 10L21 12L24 11L23 14Z" fill="#a96b21"/></svg>Español</button>
         </div>
         <nav id="idiomas" class="hotspots" aria-label="Secciones de la biblioteca"></nav>
+        <span class="swipe-hint"><span class="es-ink">Desliza para explorar</span><span class="en-ink">Swipe to explore</span> ↔</span>
       </section>
     </div>
     <noscript><nav class="fallback-menu" aria-label="Idiomas"><a href="english/">English LAB</a><a href="spanish/">Spanish LAB</a></nav></noscript>
   </main>
-  <footer><span>Recursos educativos · Inglés y español</span><nav class="footer-languages" aria-label="Acceso directo por idioma"><a href="english/" lang="en">English LAB</a><a href="spanish/">Spanish LAB</a></nav></footer>
+  <footer><span>Recursos educativos · Inglés, español, francés y portugués</span><nav class="footer-languages" aria-label="Acceso directo por idioma"><a href="english/" lang="en">English LAB</a><a href="spanish/">Spanish LAB</a><a href="french/" lang="fr">Français</a><a href="portuguese/" lang="pt-PT">Português</a></nav></footer>
   <dialog id="chooser" aria-labelledby="modal-title">
     <div class="dialog-head"><div><h2 id="modal-title"></h2><p id="modal-desc"></p></div><button type="button" class="close" id="close" aria-label="Cerrar">×</button></div>
     <div class="dialog-body">
       <p>¿En qué idioma quieres explorar los recursos?</p>
-      <div class="languages"><button type="button" class="language" data-lang="en" aria-pressed="false" lang="en">English</button><button type="button" class="language" data-lang="es" aria-pressed="false">Español</button></div>
+      <div class="languages"><button type="button" class="language" data-lang="en" aria-pressed="false" lang="en">English</button><button type="button" class="language" data-lang="es" aria-pressed="false">Español</button><button type="button" class="language" data-lang="fr" aria-pressed="false" hidden>Francés</button><button type="button" class="language" data-lang="pt" aria-pressed="false" hidden>Portugués</button></div>
       <div id="path" class="path" hidden><h3 id="path-title"></h3><p class="path-note" id="path-note" hidden></p><ul id="path-list"></ul></div>
     </div>
   </dialog>

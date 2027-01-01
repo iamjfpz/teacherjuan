@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-PT"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A roleta dos verbos</title>
+
+<link rel="stylesheet" href="../assets/css/theme.css">
+<script defer src="../assets/js/navigation.js"></script>
+<link rel="stylesheet" href="../games/wheels.css">
+<script defer src="../games/portuguese-verbs.js"></script>
+<script defer src="../games/wheels.js"></script>
+<body>
+<div class="site-path" role="navigation" aria-label="Navegação">
+  <a data-back href="../">← Voltar</a>
+  <a href="../" aria-label="Início">⌂ Início</a>
+</div>
+
+<main>
+<header class="luzia"><img src="luzia.webp" width="100" height="150" alt="Luzia"><div><h1>A roleta dos verbos</h1>
+<p>Olá, sou a Luzia! Escolhe as opções e toca em cada roleta para a fazer girar.</p></div></header>
+<div id="w"></div>
+<div class="tools">
+<button id="all">↻ Rodar as três roletas</button>
+<select id="mode" aria-label="Modo">
+<option>Escolher a resposta</option>
+<option>Escrever a resposta</option>
+<option>Prática oral</option></select>
+<button id="reset">Nova partida</button>
+<button id="full" aria-label="Ecrã inteiro">⛶</button>
+</div>
+<section><h2 id="q" aria-live="polite"></h2>
+<form id="answers"></form><p id="msg" role="status"></p>
+<small id="score"></small><button id="voice" hidden>🔊 Ouvir</button></section>
+</main></body></html>

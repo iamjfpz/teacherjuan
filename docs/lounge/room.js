@@ -17,7 +17,7 @@ const copy=[
 ];
 const labels=[
  ['','Libros de lectura','Manuales','Fichas para peques','La ruleta de los verbos','Juegos','Prueba de nivel','Otros recursos','','Audios y vídeos','Actividades de verano'],
- ['MDLV School','Reading','Coursebooks','Pre-Primary','The Verb Wheel','Games','Test your level','Other resources','','Audio & video','Summer activities'],
+ ['MDLV School','Reading','Coursebooks','Pre-Primary','The Verb Wheel','Games','Test your level','Other resources','','Music and video','Summer activities'],
  ['','Lectures','Manuels','Fiches pour les petits','La roue des verbes','Jeux','Test de niveau','Autres ressources','','Audios et vidéos','Activités d’été'],
  ['','Leituras','Manuais','Fichas para os mais pequenos','A roleta dos verbos','Jogos','Teste de nível','Outros recursos','','Áudio e vídeo','Atividades de verão']
 ];
@@ -26,7 +26,7 @@ const years=Array.from({length:6},(_,i)=>i+1);
 const ages=[3,4,5];
 const targets=[
  ['', 'spanish/reading/','spanish/','','games/gira-y-conjuga.html','spanish/games/','spanish/level-test/','','',''],
- ['school','english/reading/','courses','early','games/spin-and-speak.html','english/games/','tests','resources','','','summer'],
+ ['school','english/reading/','courses','early','games/spin-and-speak.html','english/games/','tests','resources','','english/music-and-video/','summer'],
  {4:'french/'},{4:'portuguese/'}
 ];
 const infantil=ages.map(n=>[3,(n-2)+'º Infantil','english/age-'+n+'/']);

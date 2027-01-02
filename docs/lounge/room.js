@@ -17,7 +17,7 @@ const copy=[
 ];
 const labels=[
  ['','Libros de lectura','Manuales','Fichas para peques','La ruleta de los verbos','Juegos','Prueba de nivel','Otros recursos','','Audios y vídeos','Actividades de verano'],
- ['MDLV School','Clásicos de lectura','Coursebooks','Pre-Primary','The Verb Wheel','Games','Test your level','','','Music and video','Summer activities'],
+ ['MDLV School','Clásicos de lectura','Fichas de repaso','','The Verb Wheel','Games','Test your level','','','Music and video','Summer activities'],
  ['','Lectures','Manuels','Fiches pour les petits','La roue des verbes','Jeux','Test de niveau','Autres ressources','','Audios et vidéos','Activités d’été'],
  ['','Leituras','Manuais','Fichas para os mais pequenos','A roleta dos verbos','Jogos','Teste de nível','Outros recursos','','Áudio e vídeo','Atividades de verão']
 ];
@@ -26,7 +26,7 @@ const years=Array.from({length:6},(_,i)=>i+1);
 const ages=[3,4,5];
 const targets=[
  ['', 'spanish/reading/','spanish/','','games/gira-y-conjuga.html','spanish/games/','spanish/level-test/','','',''],
- ['school','english/reading/','courses','early','games/spin-and-speak.html','english/games/','tests','','','english/music-and-video/','summer'],
+ ['school','english/reading/','courses','','games/spin-and-speak.html','english/games/','tests','','','english/music-and-video/','summer'],
  {4:'french/'},{4:'portuguese/'}
 ];
 const infantil=ages.map(n=>[3,(n-2)+'º Infantil','english/age-'+n+'/']);
@@ -44,8 +44,7 @@ const pages={
  primary:years.map(n=>[2,n+'.º de Primaria','english/year-'+n+'/']),
  nursery:infantil,
  summer:infantil,
- courses:[[0,'All school years','english/']],
- early:infantil,
+ courses:[...infantil,...years.map(n=>[2,n+'.º de Primaria','english/year-'+n+'/'])],
  tests:[[6,'English level test','english/level-test/'],[2,'Cambridge English · Young Learners',cambridge]],
 
 };
@@ -99,6 +98,7 @@ function drawCard([icon,label,url],path){
 function route(){
  const hash=location.hash.slice(1);
  const parts=(hash==='cheeky'?'en/school':hash==='otros-recursos'?'en/summer':hash)
+  .replace(/^en\/early$/, 'en/courses')
   .replace(/^en\/resources(?:\/(?:early|summer))?(?=\/|$)/,'en/summer')
   .replace(/^en\/school\/(?:events|resources)(?:\/(?:early|summer))?$/,'en/school/nursery')
   .split('/');

@@ -27,7 +27,7 @@ const ages=[3,4,5];
 const targets=[
  ['', 'spanish/reading/','spanish/','','games/gira-y-conjuga.html','spanish/games/','spanish/level-test/','','',''],
  ['school','english/reading/','courses','','games/spin-and-speak.html','english/games/','tests','','','english/music-and-video/','summer'],
- {4:'french/'},{4:'portuguese/'}
+ {1:'french/reading/',4:'french/'},{1:'portuguese/reading/',4:'portuguese/'}
 ];
 const infantil=ages.map(n=>[3,(n-2)+'º Infantil','english/age-'+n+'/']);
 const pages={

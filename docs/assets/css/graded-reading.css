@@ -1,0 +1,34 @@
+/* The graded classics use the site's existing palette and resource navigation. */
+.graded-intro{max-width:65ch;color:var(--ink);margin:0 0 1.35rem}
+.graded-stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:20px 16px;margin-bottom:2rem}
+.graded-stories a{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--pine);font-size:1.04rem;gap:.65rem}
+.graded-stories img{width:100%;max-width:230px;height:auto;aspect-ratio:340/481;object-fit:cover;border-radius:8px;box-shadow:var(--shadow)}
+.graded-stories a:hover img{outline:2px solid var(--pine);outline-offset:3px}
+.graded-stories a:focus-visible{outline:2px solid var(--pine);outline-offset:5px;border-radius:8px}
+.graded-stories strong{max-width:24ch;line-height:1.3}
+.graded-reader{text-align:center;width:min(100%,1500px);max-width:1500px;margin:0 auto;padding:10px 12px 28px}
+.graded-reader h1{font-size:clamp(1.25rem,3vw,1.8rem);margin:.3rem auto .7rem;line-height:1.2}
+.graded-controls,.graded-bottom{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:.45rem auto}
+.graded-controls button,.graded-action,.graded-more{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--pine);color:white;padding:.6rem .8rem;border:0;border-radius:12px;font:650 .92rem system-ui;cursor:pointer;text-decoration:none}
+.graded-controls button:disabled,.graded-action:disabled{background:var(--sage);color:var(--ink);cursor:default}
+.graded-controls output{font-variant-numeric:tabular-nums;min-width:88px;font-weight:650}
+.graded-mode{margin:.45rem auto .7rem}
+.graded-mode select{font:inherit;font-size:.92rem;border:1px solid var(--sage);background:var(--paper,#fbf6ef);color:var(--pine);border-radius:8px;padding:5px 13px}
+.graded-spread{display:flex;justify-content:center;align-items:flex-start;gap:0;max-width:100%;margin:0 auto 1rem;touch-action:pan-y pinch-zoom}
+.graded-spread.single{width:min(100%,560px, max(320px, (100svh - 185px) * .707))}
+.graded-spread.double{width:min(100%,1300px, max(760px, (100svh - 185px) * 1.414))}
+.graded-page{position:relative;min-width:0;flex:1}
+.graded-page img{display:block;width:100%;height:auto;object-fit:contain;user-select:none;box-shadow:var(--shadow)}
+.graded-spread.double .graded-page img{box-shadow:none}
+.graded-spread.double{box-shadow:var(--shadow)}
+.graded-bottom{margin-top:12px}
+.graded-more{background:var(--sage);color:var(--ink)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:pre-wrap;clip-path:inset(50%);border:0}
+@media (max-width:600px){
+  .graded-stories{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem .75rem}
+  .graded-reader{padding-inline:7px}
+  .graded-spread.single{width:100%;max-width:560px}
+  .graded-spread.double{width:100%}
+  .graded-bottom .graded-more{order:3;flex-basis:100%}
+  .graded-controls button,.graded-action{font-size:.87rem;padding:.65rem .6rem}
+}

@@ -40,7 +40,7 @@ const pages={
   [6,'Modelos de examen',cambridge+'flyers/preparation/#exam-essentials'],
   [6,'Información para candidatos y padres','https://www.cambridgeenglish.org/Images/153312-yle-information-for-candidates.pdf'],
  ],
- school:[[3,'Pre-Primary','nursery'],[2,'Primary','primary'],[6,'BEDA','beda'],[0,'Families'],[8,'Cheeky’s Journey Home','story']],
+ school:[[3,'Pre-Primary','nursery'],[2,'Primary','primary'],[5,'Games','english/games/'],[6,'BEDA','beda'],[0,'Families'],[8,'Cheeky’s Journey Home','story']],
  primary:years.map(n=>[2,'Year '+n,'english/year-'+n+'/']),
  nursery:infantil,
  summer:infantil,

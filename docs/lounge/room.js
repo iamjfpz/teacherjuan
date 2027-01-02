@@ -17,7 +17,7 @@ const copy=[
 ];
 const labels=[
  ['','Libros de lectura','Manuales','Fichas para peques','La ruleta de los verbos','Juegos','Prueba de nivel','Otros recursos','','Audios y vídeos','Actividades de verano'],
- ['MDLV School','Reading','Coursebooks','Pre-Primary','The Verb Wheel','Games','Test your level','','','Music and video','Summer activities'],
+ ['MDLV School','Clásicos de lectura','Coursebooks','Pre-Primary','The Verb Wheel','Games','Test your level','','','Music and video','Summer activities'],
  ['','Lectures','Manuels','Fiches pour les petits','La roue des verbes','Jeux','Test de niveau','Autres ressources','','Audios et vidéos','Activités d’été'],
  ['','Leituras','Manuais','Fichas para os mais pequenos','A roleta dos verbos','Jogos','Teste de nível','Outros recursos','','Áudio e vídeo','Atividades de verão']
 ];
@@ -31,17 +31,17 @@ const targets=[
 ];
 const infantil=ages.map(n=>[3,(n-2)+'º Infantil','english/age-'+n+'/']);
 const pages={
- story:[[8,'Watch in English','https://www.youtube.com/watch?v=VzPDCUiP7T8'],[8,'Watch in Spanish','https://www.youtube.com/watch?v=ZiN2ID_BIMU']],
+ story:[[8,'Ver en inglés','https://www.youtube.com/watch?v=VzPDCUiP7T8'],[8,'Ver en español','https://www.youtube.com/watch?v=ZiN2ID_BIMU']],
  beda:[
-  [6,'Preparar examenes YLE',cambridge],
+  [6,'Preparar los exámenes YLE',cambridge],
   [6,'Starters',cambridge+'starters/'],
   [6,'Movers',cambridge+'movers/'],
   [6,'Flyers',cambridge+'flyers/'],
   [6,'Modelos de examen',cambridge+'flyers/preparation/#exam-essentials'],
   [6,'Información para candidatos y padres','https://www.cambridgeenglish.org/Images/153312-yle-information-for-candidates.pdf'],
  ],
- school:[[3,'Pre-Primary','nursery'],[2,'Primary','primary'],[5,'Games','english/games/'],[6,'BEDA','beda'],[0,'Families'],[8,'Cheeky’s Journey Home','story']],
- primary:years.map(n=>[2,'Year '+n,'english/year-'+n+'/']),
+ school:[[3,'Infantil','nursery'],[2,'Primaria','primary'],[5,'Juegos','english/games/'],[6,'BEDA','beda'],[0,'Familias'],[8,'El viaje de regreso de Cheeky','story']],
+ primary:years.map(n=>[2,n+'.º de Primaria','english/year-'+n+'/']),
  nursery:infantil,
  summer:infantil,
  courses:[[0,'All school years','english/']],
@@ -92,7 +92,7 @@ function drawCard([icon,label,url],path){
  }
  card.append(label);
  if(!url){
-  const sign=document.createElement('small');sign.innerHTML='<span class="icon"></span>';sign.append(copy[i][9]);card.append(sign);
+  const sign=document.createElement('small');sign.innerHTML='<span class="icon"></span>';sign.append(copy[path.startsWith('en/school')?0:i][9]);card.append(sign);
  }
  $('cards').append(card);
 }
@@ -111,6 +111,7 @@ function route(){
  if(welcome)return;
  const root=labels[i].map((s,k)=>[k,s,targets[i][k]]).filter(row=>row[1]);
 
+ if(codes[i]==='en')root.splice(2,0,[1,'Reading Adventures','english/adventures/']);
  let rows=root,title=copy[i][3];
  const path=[codes[i]];
  for(const part of parts.slice(1)){
@@ -118,9 +119,11 @@ function route(){
   if(!link||!Object.hasOwn(pages,part))break;
   rows=pages[part];title=link[1];path.push(part);
  }
- $('home').href='#welcome/'+codes[i];$('home').textContent='⌂ '+copy[i][8];
+ const menuLanguage=path[1]==='school'?0:i;
+ document.documentElement.lang=menuLanguage===0?'es':document.documentElement.lang;
+ $('home').href='#welcome/'+codes[i];$('home').textContent='⌂ '+copy[menuLanguage][8];
  $('back').href=path.length>1?'#'+path.slice(0,-1).join('/'):$('home').href;
- $('back').textContent='← '+copy[i][7];
+ $('back').textContent='← '+copy[menuLanguage][7];
  const heading=document.querySelector('h2');
  heading.textContent=title;
  $('cards').replaceChildren();
